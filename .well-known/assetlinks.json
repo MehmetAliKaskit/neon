@@ -1,13 +1,8 @@
-JSON
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.example.neonkacis",
-      "sha256_cert_fingerprints": [
-        "AA:BB:CC:..."
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.profound_praline_7fb945.twa",
+        "sha256_cert_fingerprints": ["20:C8:ED:00:8B:78:D0:68:6D:FE:39:77:B5:80:49:59:22:8A:83:7A:F0:0A:D8:91:9D:4E:64:2B:70:7C:35:03"]
+      }
+    }]
