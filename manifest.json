@@ -1,9 +1,10 @@
 {
+  "id": "neon-kacis-pwa",
   "name": "NEON KAÇIŞ",
   "short_name": "NEON KAÇIŞ",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#070514",
   "theme_color": "#070514",
@@ -11,7 +12,8 @@
     {
       "src": "https://mehmetalikaskit.github.io/neon/icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
