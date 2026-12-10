@@ -2750,6 +2750,40 @@ window.onload = () => {
     lastTime = performance.now();
     requestAnimationFrame(gameLoop);
 };
+
+// Ödüllü reklam izlendiğinde çalışacak fonksiyon (isteğe bağlı)
+window.onRewardEarned = function () {
+  // Ödül verme / bölüm açma mantığın buraya gelecek
+};
+
+// Menü açıldığında çağır
+function showMenuAds() {
+  if (window.AndroidAds) {
+    window.AndroidAds.showMenuBanner();
+  }
+}
+
+// Oyun / bölüm başladığında çağır
+function hideMenuAdsForGame() {
+  if (window.AndroidAds) {
+    window.AndroidAds.hideMenuBanner();
+  }
+}
+
+// Bölüm bitiminde çağır
+function showLevelEndAd() {
+  if (window.AndroidAds) {
+    window.AndroidAds.showInterstitial();
+  }
+}
+
+// Ödüllü reklam butonuna basıldığında çağır
+function triggerRewardAd() {
+  if (window.AndroidAds) {
+    window.AndroidAds.showRewarded();
+  }
+}
+    
 </script>
 </body>
 </html>
