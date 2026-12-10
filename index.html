@@ -38,6 +38,12 @@
             touch-action: none;
         }
 
+        input, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+            touch-action: auto;
+        }
+
         html, body {
             width: 100%;
             height: 100%;
@@ -156,13 +162,17 @@
             top: 32%;
             left: 50%;
             transform: translate(-50%, -50%);
-            z-index: 16;
+            z-index: 45;
             pointer-events: none;
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(14px, 3vw, 20px);
+            font-size: clamp(13px, 2.8vw, 18px);
             font-weight: 900;
             color: #ffd700;
-            text-shadow: 0 0 14px rgba(255, 215, 0, 0.8), 0 0 24px rgba(255, 0, 127, 0.6);
+            background: rgba(8, 6, 24, 0.88);
+            border: 1.5px solid rgba(255, 215, 0, 0.55);
+            padding: 7px 16px;
+            border-radius: 999px;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.75);
             opacity: 0;
             transition: opacity 0.22s ease, transform 0.22s ease;
             white-space: nowrap;
@@ -341,7 +351,7 @@
             background: linear-gradient(165deg, rgba(20, 14, 48, 0.95), rgba(10, 8, 26, 0.97));
             border: 2px solid rgba(0, 243, 255, 0.45);
             border-radius: 24px;
-            padding: 22px 20px;
+            padding: 20px 18px;
             text-align: center;
             box-shadow: 0 0 40px rgba(0, 243, 255, 0.18), 0 0 80px rgba(255, 0, 127, 0.12);
             max-height: 86vh;
@@ -357,15 +367,61 @@
             border-radius: 999px;
             padding: 5px 14px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
+            font-size: 12px;
             color: var(--neon-gold);
+            margin-bottom: 10px;
+        }
+
+        .identity-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            border-radius: 14px;
+            padding: 10px;
             margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .identity-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .identity-input {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(0, 243, 255, 0.4);
+            background: rgba(7, 5, 20, 0.9);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .identity-input:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        .btn-save-name {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(90deg, var(--neon-gold), #ffaa00);
+            color: #060412;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
         .game-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(30px, 6.5vw, 44px);
+            font-size: clamp(28px, 6vw, 42px);
             line-height: 1.05;
             background: linear-gradient(90deg, #00f3ff, #ffffff, #ff007f);
             -webkit-background-clip: text;
@@ -375,11 +431,11 @@
         }
 
         .subtitle {
-            font-size: 14px;
+            font-size: 13px;
             color: #b8c2ff;
             letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         .menu-grid-2 {
@@ -391,7 +447,7 @@
 
         .btn-primary {
             width: 100%;
-            padding: 14px 20px;
+            padding: 13px 20px;
             border-radius: 15px;
             border: none;
             font-family: 'Orbitron', sans-serif;
@@ -446,8 +502,13 @@
             margin-bottom: 10px;
         }
 
+        .btn-reward:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
         .controls-hint {
-            margin-top: 10px;
+            margin-top: 8px;
             padding: 10px;
             border-radius: 14px;
             background: rgba(255, 255, 255, 0.04);
@@ -551,21 +612,11 @@
             font-size: 13px;
         }
 
-        .shop-section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 12px;
-            letter-spacing: 1.2px;
-            color: var(--neon-gold);
-            text-align: left;
-            margin-top: 12px;
-            margin-bottom: 6px;
-        }
-
         .shop-list, .mission-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin: 6px 0 12px;
+            gap: 9px;
+            margin: 12px 0;
             text-align: left;
         }
 
@@ -573,7 +624,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1.5px solid rgba(0, 243, 255, 0.3);
             border-radius: 14px;
-            padding: 10px 12px;
+            padding: 11px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -593,17 +644,19 @@
             color: #b8c2ff;
         }
 
-        .swatch-row {
-            display: flex;
-            gap: 5px;
-            margin-top: 5px;
+        .jersey-preview {
+            display: inline-flex;
+            width: 34px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            flex-shrink: 0;
         }
 
-        .swatch-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+        .jersey-half {
+            width: 50%;
+            height: 100%;
         }
 
         .action-pill-btn {
@@ -896,15 +949,19 @@
             </div>
             <div class="subtitle">SİBER KAÇIŞ PARKURU</div>
             <h1 class="game-title">NEON KAÇIŞ</h1>
-            <p style="color:#a7b2e6; margin-bottom:14px; font-size:14px;">
-                Takım formanı seç, tribünü coştur, rampalardan uç ve engelleri aş!
-            </p>
+
+            <div class="identity-box">
+                <div class="identity-grid">
+                    <input id="input-username" class="identity-input" type="text" maxlength="16" placeholder="Kullanıcı adın...">
+                    <button id="btn-save-identity" class="btn-save-name" type="button">AD KAYDET</button>
+                </div>
+            </div>
 
             <button id="btn-play" class="btn-primary">OYNA</button>
 
             <div class="menu-grid-2">
                 <button id="btn-levels" class="btn-secondary" style="margin-bottom:0;">BÖLÜMLER (100)</button>
-                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">FORMA &amp; TRİBÜN</button>
+                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">TAKIM FORMALARI</button>
             </div>
             <button id="btn-missions" class="btn-secondary">GÖREVLER &amp; ÖDÜLLER</button>
 
@@ -934,26 +991,22 @@
             </div>
 
             <div id="levels-grid" class="levels-grid"></div>
-            <button id="btn-reward-unlock" class="btn-reward" type="button">REKLAM İZLE: SIRADAKİ BÖLÜMÜ AÇ</button>
+            <button id="btn-reward-unlock" class="btn-reward reward-ad-btn" type="button">REKLAM İZLE: SIRADAKİ BÖLÜMÜ AÇ</button>
             <button id="btn-back-menu" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
         </div>
     </div>
 
-    <!-- FORMA & TRİBÜN MAĞAZASI -->
+    <!-- TAKIM FORMALARI MAĞAZASI -->
     <div id="shop-screen" class="overlay hidden">
         <div class="panel">
             <div class="top-wallet-bar">
                 <span>KASA PUANI:</span>
                 <strong id="shop-wallet">0</strong>
             </div>
-            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:2px;">FORMA &amp; TRİBÜN ATÖLYESİ</h2>
-            <p style="color:#9ba6d6; font-size:12px;">Seçtiğin takım forması oyun zeminini ve tribün ışıklarını şekillendirir</p>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:4px;">TAKIM FORMALARI</h2>
+            <p style="color:#9ba6d6; font-size:12px;">Seçtiğin takımın forması karaktere giydirilir ve oyun zeminini takım rengine boyar</p>
 
-            <div class="shop-section-title">TAKIM FORMALARI</div>
             <div id="shop-list" class="shop-list"></div>
-
-            <div class="shop-section-title">TARAFTAR PAKETLERİ (YÜKSEK PUAN)</div>
-            <div id="fan-pack-list" class="shop-list"></div>
 
             <button id="btn-shop-back" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
         </div>
@@ -970,7 +1023,7 @@
             <p style="color:#9ba6d6; font-size:13px;">Hedefleri tamamla ve kasana puan ekle</p>
 
             <div id="mission-list" class="mission-list"></div>
-            <button id="btn-mission-ad-bonus" class="btn-reward" type="button">REKLAM İZLE: +250 KASA PUANI</button>
+            <button id="btn-mission-ad-bonus" class="btn-reward reward-ad-btn" type="button">REKLAM İZLE: +250 KASA PUANI</button>
             <button id="btn-missions-back" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
         </div>
     </div>
@@ -1003,7 +1056,7 @@
             </div>
 
             <button id="btn-retry" class="btn-primary">TEKRAR DENE</button>
-            <button id="btn-fail-reward" class="btn-reward" type="button">REKLAM İZLE: +250 PUAN BONUS</button>
+            <button id="btn-fail-reward" class="btn-reward reward-ad-btn" type="button">REKLAM İZLE: +250 PUAN BONUS</button>
             <button id="btn-fail-levels" class="btn-secondary" style="margin-bottom:0;">BÖLÜMLER</button>
         </div>
     </div>
@@ -1034,9 +1087,18 @@
 
 <script>
 /* ============================================================================
-   1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM YÖNETİMİ
+   1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM GÜVENLİĞİ (TARAYICI SINIRSIZ PUAN KORUMALI)
    ============================================================================ */
 let pendingRewardAction = null;
+let rewardPendingActive = false;
+let lastRewardGrantedAt = 0;
+let sessionRewardClaims = 0;
+const REWARD_COOLDOWN_MS = 60000; // İki ödüllü reklam arası en az 60 saniye
+const MAX_SESSION_REWARDS = 5;    // Oturum başına en fazla 5 ödüllü reklam
+
+function isNativeAdsAvailable() {
+    return Boolean(window.AndroidAds && typeof window.AndroidAds.showRewarded === "function");
+}
 
 function showMenuAds() {
     if (window.AndroidAds && typeof window.AndroidAds.showMenuBanner === "function") {
@@ -1056,13 +1118,62 @@ function showLevelEndAd() {
     }
 }
 
+function updateRewardButtonsState() {
+    const btns = document.querySelectorAll(".reward-ad-btn");
+    const nativeReady = isNativeAdsAvailable();
+    const now = Date.now();
+    const remainingSec = Math.max(0, Math.ceil((REWARD_COOLDOWN_MS - (now - lastRewardGrantedAt)) / 1000));
+
+    btns.forEach(btn => {
+        if (!btn.dataset.baseLabel) btn.dataset.baseLabel = btn.textContent;
+        if (!nativeReady) {
+            btn.disabled = true;
+            btn.textContent = "REKLAM ÖDÜLÜ SADECE MOBİL UYGULAMADA";
+        } else if (sessionRewardClaims >= MAX_SESSION_REWARDS) {
+            btn.disabled = true;
+            btn.textContent = "GÜNLÜK REKLAM ÖDÜL LİMİTİ DOLDU";
+        } else if (remainingSec > 0) {
+            btn.disabled = true;
+            btn.textContent = `YENİ REKLAM İÇİN BEKLE (${remainingSec}sn)`;
+        } else {
+            btn.disabled = false;
+            btn.textContent = btn.dataset.baseLabel;
+        }
+    });
+}
+
+setInterval(updateRewardButtonsState, 1000);
+
 function requestRewardForAction(actionType) {
-    pendingRewardAction = actionType;
-    if (window.AndroidAds && typeof window.AndroidAds.showRewarded === "function") {
-        window.AndroidAds.showRewarded();
-    } else {
-        window.onRewardEarned();
+    // Tarayıcı ortamında AndroidAds yoksa kesinlikle ödül verme
+    if (!isNativeAdsAvailable()) {
+        showToast("REKLAM SADECE UYGULAMADA AKTİF!");
+        updateRewardButtonsState();
+        return;
     }
+
+    if (rewardPendingActive) {
+        showToast("REKLAM YÜKLENİYOR...");
+        return;
+    }
+
+    if (sessionRewardClaims >= MAX_SESSION_REWARDS) {
+        showToast("OTURUM REKLAM LİMİTİ DOLDU!");
+        updateRewardButtonsState();
+        return;
+    }
+
+    const now = Date.now();
+    if (now - lastRewardGrantedAt < REWARD_COOLDOWN_MS) {
+        const waitSec = Math.ceil((REWARD_COOLDOWN_MS - (now - lastRewardGrantedAt)) / 1000);
+        showToast(`YENİ REKLAM İÇİN ${waitSec} SANİYE BEKLE`);
+        updateRewardButtonsState();
+        return;
+    }
+
+    pendingRewardAction = actionType;
+    rewardPendingActive = true;
+    window.AndroidAds.showRewarded();
 }
 
 function unlockNextLevelForAd() {
@@ -1091,8 +1202,20 @@ function grantBonusPointsForAd(amount = 250) {
 }
 
 window.onRewardEarned = function () {
+    // Sadece gerçek Android köprüsünden ve aktif bir istek varken kabul et
+    if (!isNativeAdsAvailable() || !rewardPendingActive || !pendingRewardAction) {
+        rewardPendingActive = false;
+        pendingRewardAction = null;
+        return;
+    }
+
     const action = pendingRewardAction;
     pendingRewardAction = null;
+    rewardPendingActive = false;
+    lastRewardGrantedAt = Date.now();
+    sessionRewardClaims++;
+    updateRewardButtonsState();
+
     if (action === "unlock_next_level") {
         unlockNextLevelForAd();
     } else if (action === "bonus_points") {
@@ -1100,92 +1223,66 @@ window.onRewardEarned = function () {
     }
 };
 
+window.onRewardedClosed = function () {
+    rewardPendingActive = false;
+    pendingRewardAction = null;
+};
+
 /* ============================================================================
-   2. TAKIM FORMALARI, YÜKSEK PUANLI TARAFTAR PAKETLERİ & GÖREVLER
+   2. KULLANICI ADI, TAKIM FORMALARI (GS, FB, BJK, TS) & GÖREVLER
    ============================================================================ */
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
-const STORAGE_KEY = "neon_kacis_save_v4";
+const STORAGE_KEY = "neon_kacis_save_v6";
 
 const COSTUMES = [
     {
-        id: "cyber_united",
-        name: "Siber United (#07)",
+        id: "galatasaray",
+        name: "Galatasaray Forması",
+        shortTag: "GS",
         price: 0,
-        primary: "#00f3ff",
-        secondary: "#ff007f",
-        accent: "#ffd700",
-        desc: "Camgöbeği & pembe takım forması, siber zemin teması"
+        primary: "#fdb912",
+        secondary: "#a90432",
+        accent: "#fdb912",
+        jerseyLeft: "#fdb912",
+        jerseyRight: "#a90432",
+        desc: "Sarı-Kırmızı parçalı forma & sarı-kırmızı zemin teması"
     },
     {
-        id: "crimson_city",
-        name: "Kızıl Şehir (#10)",
-        price: 1100,
-        primary: "#ff3b6b",
-        secondary: "#ffd700",
-        accent: "#00f3ff",
-        desc: "Kızıl & altın forma çizgileri, ateşli neon zemin"
+        id: "fenerbahce",
+        name: "Fenerbahçe Forması",
+        shortTag: "FB",
+        price: 900,
+        primary: "#ffed00",
+        secondary: "#002d72",
+        accent: "#ffed00",
+        jerseyLeft: "#ffed00",
+        jerseyRight: "#1b5cff",
+        desc: "Sarı-Lacivert çubuklu forma & sarı-lacivert zemin teması"
     },
     {
-        id: "plasma_athletic",
-        name: "Plazma Athletic (#23)",
-        price: 2200,
-        primary: "#c85cff",
-        secondary: "#00f3ff",
-        accent: "#ff007f",
-        desc: "Mor & camgöbeği forma, plazma tribün uyumu"
+        id: "besiktas",
+        name: "Beşiktaş Forması",
+        shortTag: "BJK",
+        price: 1500,
+        primary: "#ffffff",
+        secondary: "#141418",
+        accent: "#e50914",
+        jerseyLeft: "#ffffff",
+        jerseyRight: "#181820",
+        desc: "Siyah-Beyaz forma & siyah-beyaz neon zemin teması"
     },
     {
-        id: "gold_dynamo",
-        name: "Altın Dynamo (#99)",
-        price: 4000,
-        primary: "#ffd700",
-        secondary: "#00ff88",
-        accent: "#ff007f",
-        desc: "Altın & zümrüt şampiyon forması, prestij teması"
-    }
-];
-
-const FAN_PACKS = [
-    {
-        id: "fan_basic",
-        name: "Neon Tribün",
-        price: 0,
-        crowdCount: 16,
-        bounceSpeed: 5.5,
-        bounceAmp: 5,
-        glowColor: null,
-        desc: "Temel 2D taraftar siluetleri, takım rengiyle parlar"
-    },
-    {
-        id: "fan_flame",
-        name: "Tribün Ateşi",
-        price: 2500,
-        crowdCount: 22,
-        bounceSpeed: 8.2,
-        bounceAmp: 9,
-        glowColor: "#ff3b6b",
-        desc: "Daha coşkulu zıplayan taraftarlar ve sıcak ışıklar"
-    },
-    {
-        id: "fan_ultras",
-        name: "Siber Ultras",
-        price: 4500,
-        crowdCount: 28,
-        bounceSpeed: 11.0,
-        bounceAmp: 12,
-        glowColor: "#00f3ff",
-        desc: "Kalabalık tribün, yüksek tempo zıplama ve neon tezahürat"
-    },
-    {
-        id: "fan_champions",
-        name: "Şampiyon Tribünü",
-        price: 7500,
-        crowdCount: 34,
-        bounceSpeed: 13.0,
-        bounceAmp: 15,
-        glowColor: "#ffd700",
-        desc: "En yüksek seviye taraftar paketi, altın & takım ışıltısı"
+        id: "trabzonspor",
+        name: "Trabzonspor Forması",
+        shortTag: "TS",
+        price: 2100,
+        primary: "#8a1538",
+        secondary: "#3bb4e5",
+        accent: "#3bb4e5",
+        jerseyLeft: "#8a1538",
+        jerseyRight: "#3bb4e5",
+        desc: "Bordo-Mavi forma & bordo-mavi neon zemin teması"
     }
 ];
 
@@ -1199,30 +1296,30 @@ function createInitialMissions() {
 
 function loadProgress() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v3");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v5");
         if (raw) {
             const p = JSON.parse(raw);
             return {
+                username: (typeof p.username === "string" && p.username.trim()) ? p.username.trim().slice(0, 16) : "KOŞUCU",
                 unlockedLevel: Math.max(1, Math.min(TOTAL_LEVELS, p.unlockedLevel || 1)),
                 stars: p.stars || {},
                 wallet: Math.max(0, p.wallet || 0),
-                ownedCostumes: Array.isArray(p.ownedCostumes) && p.ownedCostumes.length ? p.ownedCostumes : ["cyber_united"],
-                equippedCostume: COSTUMES.some(c => c.id === p.equippedCostume) ? p.equippedCostume : "cyber_united",
-                ownedFanPacks: Array.isArray(p.ownedFanPacks) && p.ownedFanPacks.length ? p.ownedFanPacks : ["fan_basic"],
-                equippedFanPack: FAN_PACKS.some(f => f.id === p.equippedFanPack) ? p.equippedFanPack : "fan_basic",
+                ownedCostumes: Array.isArray(p.ownedCostumes) && p.ownedCostumes.length
+                    ? Array.from(new Set(["galatasaray", ...p.ownedCostumes.filter(id => COSTUMES.some(c => c.id === id))]))
+                    : ["galatasaray"],
+                equippedCostume: COSTUMES.some(c => c.id === p.equippedCostume) ? p.equippedCostume : "galatasaray",
                 completedLevelsCount: p.completedLevelsCount || 0,
                 missions: Array.isArray(p.missions) && p.missions.length === 3 ? p.missions : createInitialMissions()
             };
         }
     } catch (e) {}
     return {
+        username: "KOŞUCU",
         unlockedLevel: 1,
         stars: {},
         wallet: 0,
-        ownedCostumes: ["cyber_united"],
-        equippedCostume: "cyber_united",
-        ownedFanPacks: ["fan_basic"],
-        equippedFanPack: "fan_basic",
+        ownedCostumes: ["galatasaray"],
+        equippedCostume: "galatasaray",
         completedLevelsCount: 0,
         missions: createInitialMissions()
     };
@@ -1237,12 +1334,22 @@ function saveProgress(data) {
 let userProgress = loadProgress();
 let currentLevelPage = 0;
 
-function getActiveCostume() {
-    return COSTUMES.find(c => c.id === userProgress.equippedCostume) || COSTUMES[0];
+function syncIdentityInputs() {
+    const uInput = document.getElementById("input-username");
+    if (uInput) uInput.value = userProgress.username;
 }
 
-function getActiveFanPack() {
-    return FAN_PACKS.find(f => f.id === userProgress.equippedFanPack) || FAN_PACKS[0];
+function saveIdentityFromInputs() {
+    const uInput = document.getElementById("input-username");
+    const nextUser = (uInput && uInput.value.trim()) ? uInput.value.trim().slice(0, 16) : "KOŞUCU";
+    userProgress.username = nextUser;
+    saveProgress(userProgress);
+    syncIdentityInputs();
+    showToast("KULLANICI ADI KAYDEDİLDİ!");
+}
+
+function getActiveCostume() {
+    return COSTUMES.find(c => c.id === userProgress.equippedCostume) || COSTUMES[0];
 }
 
 function updateWalletDisplays() {
@@ -1266,6 +1373,7 @@ function advanceMission(missionId, amount = 1) {
     document.addEventListener("contextmenu", (e) => e.preventDefault());
     let lastTouchEnd = 0;
     document.addEventListener("touchend", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
         const now = Date.now();
         if (now - lastTouchEnd <= 280) e.preventDefault();
         lastTouchEnd = now;
@@ -1564,8 +1672,8 @@ function buildLevelConfig(levelNumber) {
     const speed = Math.round(465 + (lvl - 1) * 9 + Math.pow(t, 1.1) * 420 + (sector - 1) * 28);
     const length = Math.round(3600 + (lvl - 1) * 75);
 
-    let hint = `SEKTÖR ${sector} — FORMA, TRİBÜN VE YENİ TUZAKLAR`;
-    if (lvl === 1) hint = "KAYARAK BARIYER KIR • RAMPADAN UÇ • TRİBÜNÜ COŞTUR";
+    let hint = `SEKTÖR ${sector} — RAMPALAR, KIRILAN BARIYERLER VE GÜÇLENDİRMELER`;
+    if (lvl === 1) hint = "KAYARAK BARIYER KIR • RAMPADAN UÇ • GÜÇLENDİRME KAP";
 
     return {
         id: lvl,
@@ -1608,7 +1716,6 @@ let shakeIntensity = 0;
 let gridOffset = 0;
 let bgOffsetFar = 0;
 let bgOffsetNear = 0;
-let fanPhase = 0;
 let bannerTimeout = null;
 let toastTimeout = null;
 let winTimeout = null;
@@ -1658,7 +1765,7 @@ function showToast(text) {
     el.textContent = text;
     el.classList.add("show");
     if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => el.classList.remove("show"), 950);
+    toastTimeout = setTimeout(() => el.classList.remove("show"), 1100);
 }
 
 function addScore(points) {
@@ -2028,7 +2135,7 @@ function startSlide(hold = false) {
     if (!player.isSliding) {
         sound.playSlide();
         triggerHaptic(16);
-        spawnBurst(player.x + 10, groundY - 8, costume.secondary, 8);
+        spawnBurst(player.x + 10, groundY - 8, costume.primary, 8);
     }
 
     player.isSliding = true;
@@ -2112,6 +2219,9 @@ canvas.addEventListener("touchend", () => {
 }, { passive: true });
 
 window.addEventListener("keydown", (e) => {
+    if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) {
+        return;
+    }
     if (e.repeat) return;
     if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
         if (currentState === STATE.PLAYING) {
@@ -2200,9 +2310,6 @@ function absorbHitOrCrash(obs) {
 }
 
 function update(dt) {
-    const fanPack = getActiveFanPack();
-    fanPhase += dt * fanPack.bounceSpeed;
-
     if (currentState !== STATE.PLAYING) {
         updateParticles(dt);
         return;
@@ -2258,7 +2365,7 @@ function update(dt) {
             vx: -speed * 0.45 - Math.random() * 120,
             vy: -40 - Math.random() * 90,
             size: 2.2 + Math.random() * 2.5,
-            color: Math.random() > 0.4 ? costume.secondary : costume.accent,
+            color: Math.random() > 0.4 ? costume.primary : costume.accent,
             alpha: 1,
             life: 0.22 + Math.random() * 0.15
         });
@@ -2530,7 +2637,7 @@ function handleLevelComplete() {
 }
 
 /* ============================================================================
-   8. ÇİZİM FONKSİYONLARI (2D TRİBÜN + TAKIM FORMASI + OYUN İÇİ TEMA)
+   8. ÇİZİM FONKSİYONLARI (SADE ARKA PLAN + TAKIM FORMALI KARAKTER)
    ============================================================================ */
 function draw() {
     ctx.save();
@@ -2540,7 +2647,6 @@ function draw() {
 
     const lvl = LEVELS[currentLevelIndex];
     const costume = getActiveCostume();
-    const fanPack = getActiveFanPack();
     const themeColor = costume.primary || lvl.color;
 
     const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
@@ -2554,9 +2660,9 @@ function draw() {
     const sunY = groundY * 0.42;
     const sunR = Math.min(width, height) * 0.14;
     const sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
-    sunGrad.addColorStop(0, costume.accent || "#ffd700");
-    sunGrad.addColorStop(0.5, costume.secondary || "#ff007f");
-    sunGrad.addColorStop(1, "#7b1fa2");
+    sunGrad.addColorStop(0, costume.primary);
+    sunGrad.addColorStop(0.5, costume.secondary);
+    sunGrad.addColorStop(1, "#1b0d3a");
     ctx.fillStyle = sunGrad;
     ctx.beginPath();
     ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
@@ -2567,12 +2673,8 @@ function draw() {
         ctx.fillRect(sunX - sunR, sunY + sunR * 0.15 + s * (sunR * 0.16), sunR * 2, 3 + s * 1.2);
     }
 
-    drawSkyline(skylineFar, bgOffsetFar, 130, 0.32);
-    drawSkyline(skylineNear, bgOffsetNear, 160, 0.55);
-
-    // 2D Taraftar Tribünü (Zeminin hemen üst arka hattında)
-    draw2DTribune(costume, fanPack);
-
+    drawSkyline(skylineFar, bgOffsetFar, 130, 0.35);
+    drawSkyline(skylineNear, bgOffsetNear, 160, 0.72);
     drawNeonFloor(themeColor, costume.secondary);
 
     const portalX = player.x + (lvl.length - distanceTraveled);
@@ -2629,66 +2731,6 @@ function draw() {
         ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
         ctx.restore();
     });
-
-    ctx.restore();
-}
-
-function draw2DTribune(costume, fanPack) {
-    const tribuneH = 44;
-    const tribuneY = groundY - tribuneH;
-    const accentGlow = fanPack.glowColor || costume.primary;
-    const secondGlow = costume.secondary;
-
-    ctx.save();
-    // Tribün basamak zemin bandı
-    ctx.fillStyle = "rgba(11, 7, 30, 0.72)";
-    ctx.fillRect(0, tribuneY, width, tribuneH);
-
-    ctx.strokeStyle = accentGlow;
-    ctx.globalAlpha = 0.45;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(0, tribuneY);
-    ctx.lineTo(width, tribuneY);
-    ctx.stroke();
-
-    // Zıplayan 2D taraftar siluetleri
-    const count = fanPack.crowdCount;
-    const spacing = width / Math.max(1, count);
-    const hypeBoost = 1 + Math.min(combo, 12) * 0.05;
-
-    for (let i = 0; i < count; i++) {
-        const cx = i * spacing + spacing * 0.5;
-        const wave = Math.abs(Math.sin(fanPhase + i * 0.65));
-        const jumpOffset = wave * fanPack.bounceAmp * hypeBoost;
-        const fanBaseY = groundY - 4 - jumpOffset;
-        const isAlt = i % 2 === 0;
-
-        ctx.globalAlpha = 0.78;
-        ctx.fillStyle = isAlt ? costume.primary : secondGlow;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = isAlt ? costume.primary : secondGlow;
-
-        // Taraftar gövde (forma silueti)
-        ctx.beginPath();
-        ctx.roundRect(cx - 5, fanBaseY - 12, 10, 10, 3);
-        ctx.fill();
-
-        // Taraftar başı
-        ctx.beginPath();
-        ctx.arc(cx, fanBaseY - 16, 4.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Coşku anında havaya kalkmış kol / neon çubuk
-        if (wave > 0.55) {
-            ctx.strokeStyle = fanPack.glowColor || costume.accent;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(cx + 5, fanBaseY - 10);
-            ctx.lineTo(cx + 10, fanBaseY - 21);
-            ctx.stroke();
-        }
-    }
 
     ctx.restore();
 }
@@ -2879,13 +2921,13 @@ function drawFinishPortal(portalX) {
 
 function drawPlayer() {
     const costume = getActiveCostume();
-    const primaryNeon = player.isSliding ? costume.secondary : costume.primary;
-    const secondaryNeon = player.isSliding ? costume.accent : costume.secondary;
+    const primaryNeon = costume.primary;
+    const secondaryNeon = costume.jerseyRight;
 
     player.trail.forEach((t, idx) => {
         if (idx % 2 !== 0) return;
         ctx.save();
-        ctx.globalAlpha = t.alpha * 0.25;
+        ctx.globalAlpha = t.alpha * 0.24;
         ctx.fillStyle = primaryNeon;
         ctx.beginPath();
         ctx.roundRect(t.x + 4, t.y + 4, t.w - 8, t.h - 6, 8);
@@ -2898,8 +2940,8 @@ function drawPlayer() {
         ctx.strokeStyle = secondaryNeon;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = secondaryNeon;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = primaryNeon;
         for (let i = 0; i < player.scarfPoints.length - 1; i++) {
             const p1 = player.scarfPoints[i];
             const p2 = player.scarfPoints[i + 1];
@@ -2913,14 +2955,14 @@ function drawPlayer() {
     }
 
     ctx.save();
-    ctx.shadowBlur = 16;
+    ctx.shadowBlur = 14;
     ctx.shadowColor = primaryNeon;
 
     if (player.isSliding) {
         const { x: px, y: py, width: pw, height: ph } = player;
-        ctx.fillStyle = costume.primary;
-        ctx.strokeStyle = primaryNeon;
-        ctx.lineWidth = 2.6;
+        ctx.fillStyle = costume.jerseyLeft;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.moveTo(px + 4, py + ph - 3);
         ctx.lineTo(px + 12, py + 4);
@@ -2929,6 +2971,10 @@ function drawPlayer() {
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
+
+        // Kayarken forma ikinci renk şeridi
+        ctx.fillStyle = costume.jerseyRight;
+        ctx.fillRect(px + 14, py + 6, pw * 0.36, ph - 11);
 
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
@@ -2946,7 +2992,8 @@ function drawPlayer() {
         const hipX = cx - 1;
         const hipY = topY + 34;
 
-        ctx.strokeStyle = primaryNeon;
+        // Bacaklar
+        ctx.strokeStyle = costume.jerseyLeft;
         ctx.lineWidth = 5;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -2955,33 +3002,41 @@ function drawPlayer() {
         ctx.lineTo(hipX - Math.sin(swing) * 9 - Math.cos(swing) * 6, bottomY - 2);
         ctx.stroke();
 
+        ctx.strokeStyle = costume.jerseyRight;
         ctx.beginPath();
         ctx.moveTo(hipX, hipY);
         ctx.lineTo(hipX + Math.sin(swing) * 11, hipY + 9);
         ctx.lineTo(hipX + Math.sin(swing) * 11 + Math.cos(swing) * 5, bottomY - 2);
         ctx.stroke();
 
-        // Takım forması gövdesi + şerit detayı
-        ctx.fillStyle = costume.primary;
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.8;
+        // Takım Forması (Sol yarı + Sağ yarı parçalı/çubuklu görünüm)
+        ctx.save();
         ctx.beginPath();
         ctx.moveTo(cx - 9, topY + 17);
         ctx.lineTo(cx + 10, topY + 17);
         ctx.lineTo(cx + 7, hipY + 1);
         ctx.lineTo(cx - 7, hipY + 1);
         ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.clip();
 
-        // Forma orta çizgisi
-        ctx.strokeStyle = costume.secondary;
-        ctx.lineWidth = 2.5;
+        ctx.fillStyle = costume.jerseyLeft;
+        ctx.fillRect(cx - 10, topY + 16, 11, 20);
+        ctx.fillStyle = costume.jerseyRight;
+        ctx.fillRect(cx + 1, topY + 16, 11, 20);
+        ctx.restore();
+
+        // Forma dış çerçevesi
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.7;
         ctx.beginPath();
-        ctx.moveTo(cx + 1, topY + 18);
-        ctx.lineTo(cx + 1, hipY);
+        ctx.moveTo(cx - 9, topY + 17);
+        ctx.lineTo(cx + 10, topY + 17);
+        ctx.lineTo(cx + 7, hipY + 1);
+        ctx.lineTo(cx - 7, hipY + 1);
+        ctx.closePath();
         ctx.stroke();
 
+        // Kask / Baş
         ctx.fillStyle = "#0b0724";
         ctx.strokeStyle = primaryNeon;
         ctx.lineWidth = 2.5;
@@ -2990,6 +3045,7 @@ function drawPlayer() {
         ctx.fill();
         ctx.stroke();
 
+        // Vizör
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.moveTo(cx - 1, topY + 6);
@@ -3000,7 +3056,16 @@ function drawPlayer() {
         ctx.fill();
     }
 
+    // Karakter üstünde kullanıcı adı ve takım etiketi
+    ctx.shadowBlur = 0;
+    ctx.font = "bold 11px Orbitron, sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(`${userProgress.username} [${costume.shortTag}]`, player.x + player.width / 2, player.y - 10);
+
     if (powerups.shields > 0) {
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#00f3ff";
         ctx.strokeStyle = "#00f3ff";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -3012,7 +3077,7 @@ function drawPlayer() {
 }
 
 /* ============================================================================
-   9. EKRANLAR, MAĞAZA (FORMA + TARAFTAR PAKETİ), GÖREVLER & DİNLEYİCİLER
+   9. EKRANLAR, TAKIM FORMALARI MAĞAZASI, GÖREVLER & DİNLEYİCİLER
    ============================================================================ */
 const overlays = [
     "menu-screen",
@@ -3034,6 +3099,8 @@ function showOverlay(id) {
     document.getElementById("mobile-controls").classList.add("hidden");
     document.getElementById("powerup-hud").classList.add("hidden");
     updateWalletDisplays();
+    syncIdentityInputs();
+    updateRewardButtonsState();
     showMenuAds();
 }
 
@@ -3103,9 +3170,7 @@ function renderLevelsGrid() {
 function renderShop() {
     updateWalletDisplays();
     const list = document.getElementById("shop-list");
-    const fanList = document.getElementById("fan-pack-list");
     list.innerHTML = "";
-    fanList.innerHTML = "";
 
     COSTUMES.forEach(c => {
         const owned = userProgress.ownedCostumes.includes(c.id);
@@ -3115,13 +3180,14 @@ function renderShop() {
         const card = document.createElement("div");
         card.className = "shop-card";
         card.innerHTML = `
-            <div class="shop-info">
-                <strong>${c.name}</strong>
-                <span>${c.desc}</span>
-                <div class="swatch-row">
-                    <span class="swatch-dot" style="background:${c.primary}"></span>
-                    <span class="swatch-dot" style="background:${c.secondary}"></span>
-                    <span class="swatch-dot" style="background:${c.accent}"></span>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="jersey-preview">
+                    <div class="jersey-half" style="background:${c.jerseyLeft};"></div>
+                    <div class="jersey-half" style="background:${c.jerseyRight};"></div>
+                </div>
+                <div class="shop-info">
+                    <strong>${c.name}</strong>
+                    <span>${c.desc}</span>
                 </div>
             </div>
         `;
@@ -3132,7 +3198,7 @@ function renderShop() {
             btn.textContent = "SEÇİLİ";
         } else if (owned) {
             btn.className = "action-pill-btn btn-equip";
-            btn.textContent = "GİY";
+            btn.textContent = "FORMA GİY";
             btn.addEventListener("click", () => {
                 userProgress.equippedCostume = c.id;
                 saveProgress(userProgress);
@@ -3154,50 +3220,6 @@ function renderShop() {
         }
         card.appendChild(btn);
         list.appendChild(card);
-    });
-
-    FAN_PACKS.forEach(f => {
-        const owned = userProgress.ownedFanPacks.includes(f.id);
-        const equipped = userProgress.equippedFanPack === f.id;
-        const canAfford = userProgress.wallet >= f.price;
-
-        const card = document.createElement("div");
-        card.className = "shop-card";
-        card.innerHTML = `
-            <div class="shop-info">
-                <strong>${f.name}</strong>
-                <span>${f.desc}</span>
-            </div>
-        `;
-
-        const btn = document.createElement("button");
-        if (equipped) {
-            btn.className = "action-pill-btn btn-equipped";
-            btn.textContent = "AKTİF";
-        } else if (owned) {
-            btn.className = "action-pill-btn btn-equip";
-            btn.textContent = "KULLAN";
-            btn.addEventListener("click", () => {
-                userProgress.equippedFanPack = f.id;
-                saveProgress(userProgress);
-                renderShop();
-            });
-        } else {
-            btn.className = "action-pill-btn btn-buy";
-            btn.textContent = `${f.price} PUAN`;
-            btn.disabled = !canAfford;
-            btn.addEventListener("click", () => {
-                if (userProgress.wallet < f.price) return;
-                userProgress.wallet -= f.price;
-                userProgress.ownedFanPacks.push(f.id);
-                userProgress.equippedFanPack = f.id;
-                saveProgress(userProgress);
-                sound.playWin();
-                renderShop();
-            });
-        }
-        card.appendChild(btn);
-        fanList.appendChild(card);
     });
 }
 
@@ -3246,6 +3268,9 @@ function renderMissions() {
     });
 }
 
+document.getElementById("btn-save-identity").addEventListener("click", saveIdentityFromInputs);
+document.getElementById("input-username").addEventListener("change", saveIdentityFromInputs);
+
 document.getElementById("btn-prev-page").addEventListener("click", () => {
     currentLevelPage = Math.max(0, currentLevelPage - 1);
     renderLevelsGrid();
@@ -3257,6 +3282,7 @@ document.getElementById("btn-next-page").addEventListener("click", () => {
 });
 
 document.getElementById("btn-play").addEventListener("click", () => {
+    saveIdentityFromInputs();
     const targetIdx = Math.min(userProgress.unlockedLevel - 1, LEVELS.length - 1);
     startLevel(targetIdx);
 });
@@ -3352,6 +3378,8 @@ function gameLoop(now) {
 window.onload = () => {
     lastTime = performance.now();
     updateWalletDisplays();
+    syncIdentityInputs();
+    updateRewardButtonsState();
     if (currentState === STATE.MENU) showMenuAds();
     requestAnimationFrame(gameLoop);
 };
