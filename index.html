@@ -961,7 +961,7 @@
 
             <div class="menu-grid-2">
                 <button id="btn-levels" class="btn-secondary" style="margin-bottom:0;">BÖLÜMLER (100)</button>
-                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">TAKIM FORMALARI</button>
+                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">KARAKTER &amp; FORMA</button>
             </div>
             <button id="btn-missions" class="btn-secondary">GÖREVLER &amp; ÖDÜLLER</button>
 
@@ -996,15 +996,15 @@
         </div>
     </div>
 
-    <!-- TAKIM FORMALARI MAĞAZASI -->
+    <!-- KARAKTER & TAKIM FORMALARI MAĞAZASI -->
     <div id="shop-screen" class="overlay hidden">
         <div class="panel">
             <div class="top-wallet-bar">
                 <span>KASA PUANI:</span>
                 <strong id="shop-wallet">0</strong>
             </div>
-            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:4px;">TAKIM FORMALARI</h2>
-            <p style="color:#9ba6d6; font-size:12px;">Seçtiğin takımın forması karaktere giydirilir ve oyun zeminini takım rengine boyar</p>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:4px;">KARAKTER &amp; FORMALAR</h2>
+            <p style="color:#9ba6d6; font-size:12px;">Oyuna standart karakterle başla; 1.000 puanla istediğin takım formasını al</p>
 
             <div id="shop-list" class="shop-list"></div>
 
@@ -1093,8 +1093,8 @@ let pendingRewardAction = null;
 let rewardPendingActive = false;
 let lastRewardGrantedAt = 0;
 let sessionRewardClaims = 0;
-const REWARD_COOLDOWN_MS = 60000; // İki ödüllü reklam arası en az 60 saniye
-const MAX_SESSION_REWARDS = 5;    // Oturum başına en fazla 5 ödüllü reklam
+const REWARD_COOLDOWN_MS = 60000;
+const MAX_SESSION_REWARDS = 5;
 
 function isNativeAdsAvailable() {
     return Boolean(window.AndroidAds && typeof window.AndroidAds.showRewarded === "function");
@@ -1131,7 +1131,7 @@ function updateRewardButtonsState() {
             btn.textContent = "REKLAM ÖDÜLÜ SADECE MOBİL UYGULAMADA";
         } else if (sessionRewardClaims >= MAX_SESSION_REWARDS) {
             btn.disabled = true;
-            btn.textContent = "GÜNLÜK REKLAM ÖDÜL LİMİTİ DOLDU";
+            btn.textContent = "OTURUM REKLAM LİMİTİ DOLDU";
         } else if (remainingSec > 0) {
             btn.disabled = true;
             btn.textContent = `YENİ REKLAM İÇİN BEKLE (${remainingSec}sn)`;
@@ -1145,7 +1145,6 @@ function updateRewardButtonsState() {
 setInterval(updateRewardButtonsState, 1000);
 
 function requestRewardForAction(actionType) {
-    // Tarayıcı ortamında AndroidAds yoksa kesinlikle ödül verme
     if (!isNativeAdsAvailable()) {
         showToast("REKLAM SADECE UYGULAMADA AKTİF!");
         updateRewardButtonsState();
@@ -1202,7 +1201,6 @@ function grantBonusPointsForAd(amount = 250) {
 }
 
 window.onRewardEarned = function () {
-    // Sadece gerçek Android köprüsünden ve aktif bir istek varken kabul et
     if (!isNativeAdsAvailable() || !rewardPendingActive || !pendingRewardAction) {
         rewardPendingActive = false;
         pendingRewardAction = null;
@@ -1229,66 +1227,84 @@ window.onRewardedClosed = function () {
 };
 
 /* ============================================================================
-   2. KULLANICI ADI, TAKIM FORMALARI (GS, FB, BJK, TS) & GÖREVLER
+   2. KULLANICI ADI, TARAFSIZ KARAKTER & 1000 PUANLIK TAKIM FORMALARI
    ============================================================================ */
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
-const STORAGE_KEY = "neon_kacis_save_v6";
+const STORAGE_KEY = "neon_kacis_save_v7";
+const TEAM_JERSEY_PRICE = 100000;
 
 const COSTUMES = [
+    {
+        id: "neutral_runner",
+        name: "Standart Siber Koşucu",
+        shortTag: "",
+        price: 0,
+        isTeam: false,
+        primary: "#00f3ff",
+        secondary: "#ff007f",
+        accent: "#ffd700",
+        jerseyLeft: "#00f3ff",
+        jerseyRight: "#ff007f",
+        desc: "Oyuna tarafsız başlangıç karakteri"
+    },
     {
         id: "galatasaray",
         name: "Galatasaray Forması",
         shortTag: "GS",
-        price: 0,
+        price: TEAM_JERSEY_PRICE,
+        isTeam: true,
         primary: "#fdb912",
         secondary: "#a90432",
         accent: "#fdb912",
         jerseyLeft: "#fdb912",
         jerseyRight: "#a90432",
-        desc: "Sarı-Kırmızı parçalı forma & sarı-kırmızı zemin teması"
+        desc: "Sarı-Kırmızı forma ve zemin teması"
     },
     {
         id: "fenerbahce",
         name: "Fenerbahçe Forması",
         shortTag: "FB",
-        price: 900,
+        price: TEAM_JERSEY_PRICE,
+        isTeam: true,
         primary: "#ffed00",
         secondary: "#002d72",
         accent: "#ffed00",
         jerseyLeft: "#ffed00",
         jerseyRight: "#1b5cff",
-        desc: "Sarı-Lacivert çubuklu forma & sarı-lacivert zemin teması"
+        desc: "Sarı-Lacivert forma ve zemin teması"
     },
     {
         id: "besiktas",
         name: "Beşiktaş Forması",
         shortTag: "BJK",
-        price: 1500,
+        price: TEAM_JERSEY_PRICE,
+        isTeam: true,
         primary: "#ffffff",
         secondary: "#141418",
         accent: "#e50914",
         jerseyLeft: "#ffffff",
         jerseyRight: "#181820",
-        desc: "Siyah-Beyaz forma & siyah-beyaz neon zemin teması"
+        desc: "Siyah-Beyaz forma ve zemin teması"
     },
     {
         id: "trabzonspor",
         name: "Trabzonspor Forması",
         shortTag: "TS",
-        price: 2100,
+        price: TEAM_JERSEY_PRICE,
+        isTeam: true,
         primary: "#8a1538",
         secondary: "#3bb4e5",
         accent: "#3bb4e5",
         jerseyLeft: "#8a1538",
         jerseyRight: "#3bb4e5",
-        desc: "Bordo-Mavi forma & bordo-mavi neon zemin teması"
+        desc: "Bordo-Mavi forma ve zemin teması"
     }
 ];
 
 function createInitialMissions() {
     return [
-        { id: "m_orbs", title: "Küre Avcısı", desc: "Toplam 35 altın küre topla", target: 35, progress: 0, reward: 300, claimed: false },
+        { id: "m_orbs", title: "Küre Avcısı", desc: "Toplam 35 altın küre topla", target: 35, progress: 0, reward: 350, claimed: false },
         { id: "m_barriers", title: "Bariyer Parçalayıcı", desc: "Kayarak 6 neon bariyer kır", target: 6, progress: 0, reward: 500, claimed: false },
         { id: "m_levels", title: "Parkur Fatih'i", desc: "Toplam 3 bölüm tamamla", target: 3, progress: 0, reward: 750, claimed: false }
     ];
@@ -1296,7 +1312,7 @@ function createInitialMissions() {
 
 function loadProgress() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v5");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v6");
         if (raw) {
             const p = JSON.parse(raw);
             return {
@@ -1305,9 +1321,9 @@ function loadProgress() {
                 stars: p.stars || {},
                 wallet: Math.max(0, p.wallet || 0),
                 ownedCostumes: Array.isArray(p.ownedCostumes) && p.ownedCostumes.length
-                    ? Array.from(new Set(["galatasaray", ...p.ownedCostumes.filter(id => COSTUMES.some(c => c.id === id))]))
-                    : ["galatasaray"],
-                equippedCostume: COSTUMES.some(c => c.id === p.equippedCostume) ? p.equippedCostume : "galatasaray",
+                    ? Array.from(new Set(["neutral_runner", ...p.ownedCostumes.filter(id => COSTUMES.some(c => c.id === id))]))
+                    : ["neutral_runner"],
+                equippedCostume: COSTUMES.some(c => c.id === p.equippedCostume) ? p.equippedCostume : "neutral_runner",
                 completedLevelsCount: p.completedLevelsCount || 0,
                 missions: Array.isArray(p.missions) && p.missions.length === 3 ? p.missions : createInitialMissions()
             };
@@ -1318,8 +1334,8 @@ function loadProgress() {
         unlockedLevel: 1,
         stars: {},
         wallet: 0,
-        ownedCostumes: ["galatasaray"],
-        equippedCostume: "galatasaray",
+        ownedCostumes: ["neutral_runner"],
+        equippedCostume: "neutral_runner",
         completedLevelsCount: 0,
         missions: createInitialMissions()
     };
@@ -2637,7 +2653,7 @@ function handleLevelComplete() {
 }
 
 /* ============================================================================
-   8. ÇİZİM FONKSİYONLARI (SADE ARKA PLAN + TAKIM FORMALI KARAKTER)
+   8. ÇİZİM FONKSİYONLARI (SADE ARKA PLAN + TARAFSIZ / TAKIM FORMALI KARAKTER)
    ============================================================================ */
 function draw() {
     ctx.save();
@@ -2647,7 +2663,8 @@ function draw() {
 
     const lvl = LEVELS[currentLevelIndex];
     const costume = getActiveCostume();
-    const themeColor = costume.primary || lvl.color;
+    const themeColor = costume.isTeam ? costume.primary : lvl.color;
+    const secondaryTheme = costume.isTeam ? costume.secondary : "#ff007f";
 
     const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
     skyGrad.addColorStop(0, "#050312");
@@ -2660,9 +2677,9 @@ function draw() {
     const sunY = groundY * 0.42;
     const sunR = Math.min(width, height) * 0.14;
     const sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
-    sunGrad.addColorStop(0, costume.primary);
-    sunGrad.addColorStop(0.5, costume.secondary);
-    sunGrad.addColorStop(1, "#1b0d3a");
+    sunGrad.addColorStop(0, costume.isTeam ? costume.primary : "#ffd700");
+    sunGrad.addColorStop(0.5, costume.isTeam ? costume.secondary : "#ff007f");
+    sunGrad.addColorStop(1, "#7b1fa2");
     ctx.fillStyle = sunGrad;
     ctx.beginPath();
     ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
@@ -2674,8 +2691,8 @@ function draw() {
     }
 
     drawSkyline(skylineFar, bgOffsetFar, 130, 0.35);
-    drawSkyline(skylineNear, bgOffsetNear, 160, 0.72);
-    drawNeonFloor(themeColor, costume.secondary);
+    drawSkyline(skylineNear, bgOffsetNear, 160, 0.75);
+    drawNeonFloor(themeColor, secondaryTheme);
 
     const portalX = player.x + (lvl.length - distanceTraveled);
     if (portalX < width + 140) drawFinishPortal(portalX);
@@ -2921,8 +2938,8 @@ function drawFinishPortal(portalX) {
 
 function drawPlayer() {
     const costume = getActiveCostume();
-    const primaryNeon = costume.primary;
-    const secondaryNeon = costume.jerseyRight;
+    const primaryNeon = player.isSliding ? costume.secondary : costume.primary;
+    const secondaryNeon = player.isSliding ? costume.accent : costume.secondary;
 
     player.trail.forEach((t, idx) => {
         if (idx % 2 !== 0) return;
@@ -2960,9 +2977,9 @@ function drawPlayer() {
 
     if (player.isSliding) {
         const { x: px, y: py, width: pw, height: ph } = player;
-        ctx.fillStyle = costume.jerseyLeft;
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2.2;
+        ctx.fillStyle = costume.isTeam ? costume.jerseyLeft : "#0b0724";
+        ctx.strokeStyle = primaryNeon;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.moveTo(px + 4, py + ph - 3);
         ctx.lineTo(px + 12, py + 4);
@@ -2972,9 +2989,10 @@ function drawPlayer() {
         ctx.fill();
         ctx.stroke();
 
-        // Kayarken forma ikinci renk şeridi
-        ctx.fillStyle = costume.jerseyRight;
-        ctx.fillRect(px + 14, py + 6, pw * 0.36, ph - 11);
+        if (costume.isTeam) {
+            ctx.fillStyle = costume.jerseyRight;
+            ctx.fillRect(px + 14, py + 6, pw * 0.36, ph - 11);
+        }
 
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
@@ -2992,8 +3010,7 @@ function drawPlayer() {
         const hipX = cx - 1;
         const hipY = topY + 34;
 
-        // Bacaklar
-        ctx.strokeStyle = costume.jerseyLeft;
+        ctx.strokeStyle = primaryNeon;
         ctx.lineWidth = 5;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -3002,41 +3019,52 @@ function drawPlayer() {
         ctx.lineTo(hipX - Math.sin(swing) * 9 - Math.cos(swing) * 6, bottomY - 2);
         ctx.stroke();
 
-        ctx.strokeStyle = costume.jerseyRight;
+        ctx.strokeStyle = costume.isTeam ? costume.jerseyRight : primaryNeon;
         ctx.beginPath();
         ctx.moveTo(hipX, hipY);
         ctx.lineTo(hipX + Math.sin(swing) * 11, hipY + 9);
         ctx.lineTo(hipX + Math.sin(swing) * 11 + Math.cos(swing) * 5, bottomY - 2);
         ctx.stroke();
 
-        // Takım Forması (Sol yarı + Sağ yarı parçalı/çubuklu görünüm)
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(cx - 9, topY + 17);
-        ctx.lineTo(cx + 10, topY + 17);
-        ctx.lineTo(cx + 7, hipY + 1);
-        ctx.lineTo(cx - 7, hipY + 1);
-        ctx.closePath();
-        ctx.clip();
+        if (costume.isTeam) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx - 9, topY + 17);
+            ctx.lineTo(cx + 10, topY + 17);
+            ctx.lineTo(cx + 7, hipY + 1);
+            ctx.lineTo(cx - 7, hipY + 1);
+            ctx.closePath();
+            ctx.clip();
 
-        ctx.fillStyle = costume.jerseyLeft;
-        ctx.fillRect(cx - 10, topY + 16, 11, 20);
-        ctx.fillStyle = costume.jerseyRight;
-        ctx.fillRect(cx + 1, topY + 16, 11, 20);
-        ctx.restore();
+            ctx.fillStyle = costume.jerseyLeft;
+            ctx.fillRect(cx - 10, topY + 16, 11, 20);
+            ctx.fillStyle = costume.jerseyRight;
+            ctx.fillRect(cx + 1, topY + 16, 11, 20);
+            ctx.restore();
 
-        // Forma dış çerçevesi
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.7;
-        ctx.beginPath();
-        ctx.moveTo(cx - 9, topY + 17);
-        ctx.lineTo(cx + 10, topY + 17);
-        ctx.lineTo(cx + 7, hipY + 1);
-        ctx.lineTo(cx - 7, hipY + 1);
-        ctx.closePath();
-        ctx.stroke();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.7;
+            ctx.beginPath();
+            ctx.moveTo(cx - 9, topY + 17);
+            ctx.lineTo(cx + 10, topY + 17);
+            ctx.lineTo(cx + 7, hipY + 1);
+            ctx.lineTo(cx - 7, hipY + 1);
+            ctx.closePath();
+            ctx.stroke();
+        } else {
+            ctx.fillStyle = "#0b0724";
+            ctx.strokeStyle = primaryNeon;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(cx - 9, topY + 17);
+            ctx.lineTo(cx + 10, topY + 17);
+            ctx.lineTo(cx + 7, hipY + 1);
+            ctx.lineTo(cx - 7, hipY + 1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        }
 
-        // Kask / Baş
         ctx.fillStyle = "#0b0724";
         ctx.strokeStyle = primaryNeon;
         ctx.lineWidth = 2.5;
@@ -3045,7 +3073,6 @@ function drawPlayer() {
         ctx.fill();
         ctx.stroke();
 
-        // Vizör
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.moveTo(cx - 1, topY + 6);
@@ -3056,12 +3083,12 @@ function drawPlayer() {
         ctx.fill();
     }
 
-    // Karakter üstünde kullanıcı adı ve takım etiketi
     ctx.shadowBlur = 0;
     ctx.font = "bold 11px Orbitron, sans-serif";
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
-    ctx.fillText(`${userProgress.username} [${costume.shortTag}]`, player.x + player.width / 2, player.y - 10);
+    const labelText = costume.shortTag ? `${userProgress.username} [${costume.shortTag}]` : userProgress.username;
+    ctx.fillText(labelText, player.x + player.width / 2, player.y - 10);
 
     if (powerups.shields > 0) {
         ctx.shadowBlur = 12;
@@ -3077,7 +3104,7 @@ function drawPlayer() {
 }
 
 /* ============================================================================
-   9. EKRANLAR, TAKIM FORMALARI MAĞAZASI, GÖREVLER & DİNLEYİCİLER
+   9. EKRANLAR, KARAKTER & FORMA MAĞAZASI, GÖREVLER & DİNLEYİCİLER
    ============================================================================ */
 const overlays = [
     "menu-screen",
@@ -3198,7 +3225,7 @@ function renderShop() {
             btn.textContent = "SEÇİLİ";
         } else if (owned) {
             btn.className = "action-pill-btn btn-equip";
-            btn.textContent = "FORMA GİY";
+            btn.textContent = c.isTeam ? "FORMA GİY" : "SEÇ";
             btn.addEventListener("click", () => {
                 userProgress.equippedCostume = c.id;
                 saveProgress(userProgress);
