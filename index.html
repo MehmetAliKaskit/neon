@@ -1087,8 +1087,15 @@
 
 <script>
 /* ============================================================================
-   1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM GÜVENLİĞİ (TARAYICI SINIRSIZ PUAN KORUMALI)
+   1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM GÜVENLİĞİ (TEST ADMOB BİRİMLERİYLE UYUMLU)
    ============================================================================ */
+const ADMOB_TEST_UNITS = {
+    appId: "ca-app-pub-3940256099942544~3347511713",
+    banner: "ca-app-pub-3940256099942544/6300978111",
+    interstitial: "ca-app-pub-3940256099942544/1033173712",
+    rewarded: "ca-app-pub-3940256099942544/5224354917"
+};
+
 let pendingRewardAction = null;
 let rewardPendingActive = false;
 let lastRewardGrantedAt = 0;
@@ -1097,25 +1104,35 @@ let rewardWasEarnedInSession = false;
 const REWARD_COOLDOWN_MS = 60000;
 const MAX_SESSION_REWARDS = 5;
 
+function getAndroidAdBridge() {
+    if (window.AndroidAds && typeof window.AndroidAds.showRewarded === "function") {
+        return window.AndroidAds;
+    }
+    return null;
+}
+
 function isNativeAdsAvailable() {
-    return Boolean(window.AndroidAds && typeof window.AndroidAds.showRewarded === "function");
+    return Boolean(getAndroidAdBridge());
 }
 
 function showMenuAds() {
-    if (window.AndroidAds && typeof window.AndroidAds.showMenuBanner === "function") {
-        window.AndroidAds.showMenuBanner();
+    const bridge = getAndroidAdBridge();
+    if (bridge && typeof bridge.showMenuBanner === "function") {
+        bridge.showMenuBanner(ADMOB_TEST_UNITS.banner);
     }
 }
 
 function hideMenuAdsForGame() {
-    if (window.AndroidAds && typeof window.AndroidAds.hideMenuBanner === "function") {
-        window.AndroidAds.hideMenuBanner();
+    const bridge = getAndroidAdBridge();
+    if (bridge && typeof bridge.hideMenuBanner === "function") {
+        bridge.hideMenuBanner();
     }
 }
 
 function showLevelEndAd() {
-    if (window.AndroidAds && typeof window.AndroidAds.showInterstitial === "function") {
-        window.AndroidAds.showInterstitial();
+    const bridge = getAndroidAdBridge();
+    if (bridge && typeof bridge.showInterstitial === "function") {
+        bridge.showInterstitial(ADMOB_TEST_UNITS.interstitial);
     }
 }
 
@@ -1146,7 +1163,8 @@ function updateRewardButtonsState() {
 setInterval(updateRewardButtonsState, 1000);
 
 function requestRewardForAction(actionType) {
-    if (!isNativeAdsAvailable()) {
+    const bridge = getAndroidAdBridge();
+    if (!bridge) {
         showToast("REKLAM SADECE UYGULAMADA AKTİF!");
         updateRewardButtonsState();
         return;
@@ -1174,7 +1192,7 @@ function requestRewardForAction(actionType) {
     pendingRewardAction = actionType;
     rewardPendingActive = true;
     rewardWasEarnedInSession = false;
-    window.AndroidAds.showRewarded();
+    bridge.showRewarded(ADMOB_TEST_UNITS.rewarded);
 }
 
 function unlockNextLevelForAd() {
