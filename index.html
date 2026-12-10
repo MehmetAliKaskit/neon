@@ -1093,6 +1093,7 @@ let pendingRewardAction = null;
 let rewardPendingActive = false;
 let lastRewardGrantedAt = 0;
 let sessionRewardClaims = 0;
+let rewardWasEarnedInSession = false;
 const REWARD_COOLDOWN_MS = 60000;
 const MAX_SESSION_REWARDS = 5;
 
@@ -1172,6 +1173,7 @@ function requestRewardForAction(actionType) {
 
     pendingRewardAction = actionType;
     rewardPendingActive = true;
+    rewardWasEarnedInSession = false;
     window.AndroidAds.showRewarded();
 }
 
@@ -1202,14 +1204,13 @@ function grantBonusPointsForAd(amount = 250) {
 
 window.onRewardEarned = function () {
     if (!isNativeAdsAvailable() || !rewardPendingActive || !pendingRewardAction) {
-        rewardPendingActive = false;
-        pendingRewardAction = null;
         return;
     }
 
     const action = pendingRewardAction;
     pendingRewardAction = null;
     rewardPendingActive = false;
+    rewardWasEarnedInSession = true;
     lastRewardGrantedAt = Date.now();
     sessionRewardClaims++;
     updateRewardButtonsState();
@@ -1221,9 +1222,21 @@ window.onRewardEarned = function () {
     }
 };
 
-window.onRewardedClosed = function () {
+window.onRewardedClosed = function (earnedReward = false) {
+    const hadPending = rewardPendingActive;
     rewardPendingActive = false;
     pendingRewardAction = null;
+    if (hadPending && !earnedReward && !rewardWasEarnedInSession) {
+        showToast("ÖDÜL İÇİN REKLAMI TAMAMLA");
+    }
+    rewardWasEarnedInSession = false;
+    updateRewardButtonsState();
+};
+
+window.onAdFinished = function (adType) {
+    if (adType === "interstitial" && currentState === STATE.PLAYING) {
+        updatePowerupHud();
+    }
 };
 
 /* ============================================================================
@@ -1232,7 +1245,7 @@ window.onRewardedClosed = function () {
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
 const STORAGE_KEY = "neon_kacis_save_v7";
-const TEAM_JERSEY_PRICE = 100000;
+const TEAM_JERSEY_PRICE = 1000;
 
 const COSTUMES = [
     {
