@@ -77,37 +77,105 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding-top: max(12px, env(safe-area-inset-top));
-            padding-left: max(16px, env(safe-area-inset-left));
-            padding-right: max(16px, env(safe-area-inset-right));
-            padding-bottom: 10px;
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-left: max(14px, env(safe-area-inset-left));
+            padding-right: max(14px, env(safe-area-inset-right));
+            padding-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 10;
             pointer-events: none;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .hud-left-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .hud-badge {
-            background: rgba(12, 10, 32, 0.78);
+            background: rgba(12, 10, 32, 0.82);
             border: 1.5px solid rgba(0, 243, 255, 0.45);
             box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
             border-radius: 12px;
-            padding: 6px 12px;
+            padding: 6px 11px;
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(12px, 2.5vw, 15px);
+            font-size: clamp(11px, 2.2vw, 14px);
             font-weight: 700;
             letter-spacing: 0.5px;
             backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
+            gap: 6px;
+        }
+
+        #powerup-hud {
+            position: absolute;
+            top: max(58px, calc(env(safe-area-inset-top) + 46px));
+            left: max(14px, env(safe-area-inset-left));
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        .power-pill {
+            background: rgba(10, 8, 28, 0.86);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            padding: 5px 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
             gap: 8px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .power-bar-track {
+            width: 58px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .power-bar-fill {
+            height: 100%;
+            width: 100%;
+            transition: width 0.08s linear;
+        }
+
+        #callout-toast {
+            position: absolute;
+            top: 32%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 16;
+            pointer-events: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(14px, 3vw, 20px);
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.8), 0 0 24px rgba(255, 0, 127, 0.6);
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            white-space: nowrap;
+        }
+
+        #callout-toast.show {
+            opacity: 1;
+            transform: translate(-50%, -62%);
         }
 
         .progress-container {
             flex: 1;
-            max-width: 340px;
+            max-width: 280px;
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -117,14 +185,14 @@
             display: flex;
             justify-content: space-between;
             font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
+            font-size: 10px;
             color: var(--neon-cyan);
             text-shadow: 0 0 6px rgba(0, 243, 255, 0.6);
         }
 
         .progress-track {
             width: 100%;
-            height: 10px;
+            height: 9px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 999px;
             border: 1px solid rgba(0, 243, 255, 0.4);
@@ -143,15 +211,15 @@
 
         .hud-actions {
             display: flex;
-            gap: 8px;
+            gap: 7px;
             pointer-events: auto;
         }
 
         .icon-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: rgba(15, 12, 40, 0.85);
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(15, 12, 40, 0.88);
             border: 1.5px solid rgba(255, 0, 127, 0.55);
             color: #fff;
             display: flex;
@@ -159,7 +227,10 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 0 12px rgba(255, 0, 127, 0.25);
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            transition: transform 0.12s ease;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
         }
 
         .icon-btn:active {
@@ -168,11 +239,11 @@
 
         #mobile-controls {
             position: absolute;
-            bottom: max(18px, env(safe-area-inset-bottom));
+            bottom: max(16px, env(safe-area-inset-bottom));
             left: 0;
             width: 100%;
-            padding-left: max(22px, env(safe-area-inset-left));
-            padding-right: max(22px, env(safe-area-inset-right));
+            padding-left: max(20px, env(safe-area-inset-left));
+            padding-right: max(20px, env(safe-area-inset-right));
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
@@ -183,18 +254,18 @@
         .ctrl-btn {
             pointer-events: auto;
             position: relative;
-            width: clamp(104px, 24vw, 138px);
-            height: clamp(104px, 24vw, 138px);
-            border-radius: 32px;
+            width: clamp(98px, 22vw, 132px);
+            height: clamp(98px, 22vw, 132px);
+            border-radius: 30px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
-            font-size: clamp(12px, 2.8vw, 15px);
-            letter-spacing: 1.5px;
+            font-size: clamp(11px, 2.5vw, 14px);
+            letter-spacing: 1.4px;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             cursor: pointer;
@@ -206,97 +277,56 @@
             content: "";
             position: absolute;
             inset: 6px;
-            border-radius: 25px;
+            border-radius: 24px;
             border: 1px dashed rgba(255, 255, 255, 0.18);
             pointer-events: none;
         }
 
-        .ctrl-btn::after {
-            content: "";
-            position: absolute;
-            width: 140%;
-            height: 140%;
-            border-radius: 50%;
-            opacity: 0;
-            transform: scale(0.3);
-            pointer-events: none;
-            transition: transform 0.28s ease-out, opacity 0.28s ease-out;
-        }
-
-        .ctrl-btn.active::after, .ctrl-btn:active::after {
-            opacity: 0.45;
-            transform: scale(1);
-            transition: none;
-        }
-
-        .ctrl-btn svg {
-            transition: transform 0.12s ease;
-            filter: drop-shadow(0 0 8px currentColor);
-        }
-
         .ctrl-slide {
-            background: radial-gradient(circle at 30% 25%, rgba(255, 0, 127, 0.26), rgba(18, 8, 34, 0.72));
+            background: radial-gradient(circle at 30% 25%, rgba(255, 0, 127, 0.26), rgba(18, 8, 34, 0.75));
             border: 2px solid rgba(255, 0, 127, 0.75);
             color: #ff80c0;
-            box-shadow: 0 8px 28px rgba(255, 0, 127, 0.25), inset 0 1px 14px rgba(255, 120, 190, 0.25);
-        }
-
-        .ctrl-slide::after {
-            background: radial-gradient(circle, rgba(255, 0, 127, 0.8), transparent 70%);
+            box-shadow: 0 8px 28px rgba(255, 0, 127, 0.25);
         }
 
         .ctrl-slide.active, .ctrl-slide:active {
-            background: radial-gradient(circle at 50% 50%, rgba(255, 0, 127, 0.48), rgba(28, 8, 42, 0.85));
+            background: radial-gradient(circle at 50% 50%, rgba(255, 0, 127, 0.5), rgba(28, 8, 42, 0.88));
             border-color: #ff4da6;
             color: #ffffff;
             transform: scale(0.92) translateY(3px);
-            box-shadow: 0 0 34px rgba(255, 0, 127, 0.65), inset 0 0 18px rgba(255, 0, 127, 0.45);
-        }
-
-        .ctrl-slide.active svg, .ctrl-slide:active svg {
-            transform: translateY(4px) scale(1.08);
         }
 
         .ctrl-jump {
-            background: radial-gradient(circle at 70% 25%, rgba(0, 243, 255, 0.26), rgba(8, 22, 38, 0.72));
+            background: radial-gradient(circle at 70% 25%, rgba(0, 243, 255, 0.26), rgba(8, 22, 38, 0.75));
             border: 2px solid rgba(0, 243, 255, 0.75);
             color: #80f9ff;
-            box-shadow: 0 8px 28px rgba(0, 243, 255, 0.25), inset 0 1px 14px rgba(120, 245, 255, 0.25);
-        }
-
-        .ctrl-jump::after {
-            background: radial-gradient(circle, rgba(0, 243, 255, 0.8), transparent 70%);
+            box-shadow: 0 8px 28px rgba(0, 243, 255, 0.25);
         }
 
         .ctrl-jump.active, .ctrl-jump:active {
-            background: radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.48), rgba(8, 28, 48, 0.85));
+            background: radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.5), rgba(8, 28, 48, 0.88));
             border-color: #66f7ff;
             color: #ffffff;
             transform: scale(0.92) translateY(-3px);
-            box-shadow: 0 0 34px rgba(0, 243, 255, 0.65), inset 0 0 18px rgba(0, 243, 255, 0.45);
-        }
-
-        .ctrl-jump.active svg, .ctrl-jump:active svg {
-            transform: translateY(-4px) scale(1.08);
         }
 
         .ctrl-sub-tag {
             font-size: 9px;
-            letter-spacing: 1px;
-            opacity: 0.7;
+            letter-spacing: 0.9px;
+            opacity: 0.75;
             font-weight: 700;
         }
 
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(6, 4, 18, 0.84);
+            background: rgba(6, 4, 18, 0.86);
             backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 18px;
             z-index: 30;
             transition: opacity 0.22s ease;
         }
@@ -307,56 +337,73 @@
 
         .panel {
             width: 100%;
-            max-width: 480px;
-            background: linear-gradient(165deg, rgba(20, 14, 48, 0.94), rgba(10, 8, 26, 0.96));
+            max-width: 520px;
+            background: linear-gradient(165deg, rgba(20, 14, 48, 0.95), rgba(10, 8, 26, 0.97));
             border: 2px solid rgba(0, 243, 255, 0.45);
             border-radius: 24px;
-            padding: 26px 22px;
+            padding: 22px 20px;
             text-align: center;
             box-shadow: 0 0 40px rgba(0, 243, 255, 0.18), 0 0 80px rgba(255, 0, 127, 0.12);
-            max-height: 90vh;
+            max-height: 86vh;
             overflow-y: auto;
+        }
+
+        .top-wallet-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1.5px solid rgba(255, 215, 0, 0.5);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            color: var(--neon-gold);
+            margin-bottom: 12px;
         }
 
         .game-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(32px, 7vw, 48px);
+            font-size: clamp(30px, 6.5vw, 44px);
             line-height: 1.05;
             background: linear-gradient(90deg, #00f3ff, #ffffff, #ff007f);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 14px rgba(0, 243, 255, 0.45));
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .subtitle {
-            font-size: 16px;
+            font-size: 14px;
             color: #b8c2ff;
             letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
+        }
+
+        .menu-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .btn-primary {
             width: 100%;
-            padding: 15px 22px;
-            border-radius: 16px;
+            padding: 14px 20px;
+            border-radius: 15px;
             border: none;
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
-            font-size: 18px;
-            letter-spacing: 1.5px;
+            font-size: 17px;
+            letter-spacing: 1.4px;
             color: #060412;
             background: linear-gradient(90deg, var(--neon-cyan), #4dffea);
             box-shadow: 0 0 22px rgba(0, 243, 255, 0.5);
             cursor: pointer;
-            margin-bottom: 12px;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+            margin-bottom: 10px;
+            transition: transform 0.12s ease;
         }
 
         .btn-primary:active {
@@ -365,43 +412,57 @@
 
         .btn-secondary {
             width: 100%;
-            padding: 13px 20px;
-            border-radius: 16px;
+            padding: 12px 16px;
+            border-radius: 15px;
             border: 2px solid rgba(255, 0, 127, 0.65);
             background: rgba(255, 0, 127, 0.14);
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
-            font-size: 15px;
-            letter-spacing: 1px;
+            font-size: 13px;
+            letter-spacing: 0.8px;
             color: #ff85c2;
-            box-shadow: 0 0 16px rgba(255, 0, 127, 0.2);
             cursor: pointer;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             transition: transform 0.12s ease, background 0.15s ease;
         }
 
         .btn-secondary:active {
             transform: scale(0.96);
-            background: rgba(255, 0, 127, 0.3);
+            background: rgba(255, 0, 127, 0.28);
+        }
+
+        .btn-reward {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 215, 0, 0.7);
+            background: rgba(255, 215, 0, 0.14);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            color: var(--neon-gold);
+            cursor: pointer;
+            margin-bottom: 10px;
         }
 
         .controls-hint {
-            margin-top: 14px;
-            padding: 12px;
+            margin-top: 10px;
+            padding: 10px;
             border-radius: 14px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            font-size: 14px;
+            gap: 8px;
+            font-size: 13px;
             color: #d0d7ff;
         }
 
         .hint-box strong {
             display: block;
             font-family: 'Orbitron', sans-serif;
-            font-size: 12px;
+            font-size: 11px;
             margin-bottom: 2px;
         }
 
@@ -410,7 +471,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .page-btn {
@@ -440,19 +501,18 @@
         .levels-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin: 14px 0;
+            gap: 9px;
+            margin: 12px 0;
         }
 
         .level-card {
             background: rgba(255, 255, 255, 0.05);
             border: 1.5px solid rgba(0, 243, 255, 0.35);
             border-radius: 14px;
-            padding: 12px 10px;
+            padding: 10px;
             cursor: pointer;
             text-align: left;
-            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-            position: relative;
+            transition: transform 0.12s ease, border-color 0.15s ease;
         }
 
         .level-card:hover:not(.locked) {
@@ -462,7 +522,7 @@
         }
 
         .level-card.locked {
-            opacity: 0.45;
+            opacity: 0.48;
             border-color: rgba(255, 255, 255, 0.15);
             cursor: not-allowed;
         }
@@ -470,20 +530,15 @@
         .level-card-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--neon-cyan);
-            margin-bottom: 4px;
-        }
-
-        .level-card.locked .level-card-top {
-            color: #888;
+            margin-bottom: 3px;
         }
 
         .level-card-name {
-            font-size: 13px;
+            font-size: 12px;
             color: #e0e6ff;
             font-weight: 700;
             white-space: nowrap;
@@ -492,27 +547,117 @@
         }
 
         .stars-row {
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        .shop-list, .mission-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 12px 0;
+            text-align: left;
+        }
+
+        .shop-card, .mission-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(0, 243, 255, 0.3);
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shop-info strong, .mission-info strong {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .shop-info span, .mission-info span {
+            font-size: 12px;
+            color: #b8c2ff;
+        }
+
+        .swatch-row {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .swatch-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .action-pill-btn {
+            padding: 8px 12px;
+            border-radius: 11px;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-equip {
+            background: var(--neon-cyan);
+            color: #060412;
+        }
+
+        .btn-equipped {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+        }
+
+        .btn-buy {
+            background: linear-gradient(90deg, var(--neon-gold), #ffaa00);
+            color: #060412;
+        }
+
+        .btn-buy:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .mission-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
             margin-top: 6px;
-            font-size: 14px;
-            letter-spacing: 2px;
+        }
+
+        .mission-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
         }
 
         .status-title-fail {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(26px, 6vw, 36px);
+            font-size: clamp(24px, 5.5vw, 34px);
             color: var(--neon-pink);
             text-shadow: 0 0 18px rgba(255, 0, 127, 0.7);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .status-title-win {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(24px, 5.5vw, 34px);
+            font-size: clamp(22px, 5vw, 32px);
             color: var(--neon-green);
             text-shadow: 0 0 18px rgba(0, 255, 136, 0.7);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .stat-summary {
@@ -521,26 +666,26 @@
             background: rgba(0, 0, 0, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 16px;
-            padding: 14px 10px;
-            margin: 16px 0;
+            padding: 12px 10px;
+            margin: 12px 0;
         }
 
         .stat-item span {
             display: block;
-            font-size: 12px;
+            font-size: 11px;
             color: #9ba6d6;
             text-transform: uppercase;
         }
 
         .stat-item strong {
             font-family: 'Orbitron', sans-serif;
-            font-size: 20px;
+            font-size: 19px;
             color: #fff;
         }
 
         #level-banner {
             position: absolute;
-            top: 22%;
+            top: 21%;
             left: 50%;
             transform: translate(-50%, -50%);
             text-align: center;
@@ -556,17 +701,17 @@
 
         #level-banner h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(24px, 6vw, 40px);
+            font-size: clamp(22px, 5.5vw, 36px);
             font-weight: 900;
             color: #fff;
             text-shadow: 0 0 16px var(--neon-cyan), 0 0 32px var(--neon-pink);
         }
 
         #level-banner p {
-            font-size: clamp(14px, 3vw, 18px);
+            font-size: clamp(13px, 2.8vw, 17px);
             color: var(--neon-cyan);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
         }
 
@@ -636,8 +781,14 @@
     <canvas id="gameCanvas"></canvas>
 
     <div id="hud" class="hidden">
-        <div class="hud-badge">
-            <span id="hud-level" style="color: var(--neon-cyan);">BÖLÜM 1/100</span>
+        <div class="hud-left-group">
+            <div class="hud-badge">
+                <span id="hud-level" style="color: var(--neon-cyan);">BÖLÜM 1/100</span>
+            </div>
+            <div class="hud-badge">
+                <span style="color:#b8c2ff;">KASA:</span>
+                <span id="hud-wallet" style="color: var(--neon-gold);">0</span>
+            </div>
         </div>
 
         <div class="progress-container">
@@ -651,33 +802,53 @@
         </div>
 
         <div class="hud-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#ffd700">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
             </svg>
             <span id="hud-score" style="color: var(--neon-gold);">0</span>
         </div>
 
         <div class="hud-actions">
+            <button id="btn-music" class="icon-btn" title="Synth Müzik" aria-label="Arka Plan Müziğini Aç veya Kapat">
+                MÜZİK
+            </button>
             <button id="btn-sound" class="icon-btn" title="Sesi Aç/Kapat" aria-label="Sesi Aç veya Kapat">
-                <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
                     <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
                 </svg>
-                <svg id="icon-sound-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                     <line x1="23" y1="9" x2="17" y2="15"/>
                     <line x1="17" y1="9" x2="23" y2="15"/>
                 </svg>
             </button>
             <button id="btn-pause" class="icon-btn" title="Duraklat" aria-label="Oyunu Duraklat">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <rect x="6" y="4" width="4" height="16" rx="1"/>
                     <rect x="14" y="4" width="4" height="16" rx="1"/>
                 </svg>
             </button>
         </div>
     </div>
+
+    <div id="powerup-hud" class="hidden">
+        <div id="pill-shield" class="power-pill hidden" style="border-color: rgba(0,243,255,0.65); color:#00f3ff;">
+            <span>KALKAN</span>
+            <span id="shield-count">1</span>
+        </div>
+        <div id="pill-magnet" class="power-pill hidden" style="border-color: rgba(181,55,242,0.7); color:#d98aff;">
+            <span>MIKNATIS</span>
+            <div class="power-bar-track"><div id="bar-magnet" class="power-bar-fill" style="background:#b537f2;"></div></div>
+        </div>
+        <div id="pill-double" class="power-pill hidden" style="border-color: rgba(255,215,0,0.7); color:#ffd700;">
+            <span>2X PUAN</span>
+            <div class="power-bar-track"><div id="bar-double" class="power-bar-fill" style="background:#ffd700;"></div></div>
+        </div>
+    </div>
+
+    <div id="callout-toast">KIL PAYI +15</div>
 
     <div id="level-banner">
         <h2 id="banner-title">BÖLÜM 1</h2>
@@ -686,17 +857,17 @@
 
     <div id="mobile-controls" class="hidden">
         <button id="touch-slide" class="ctrl-btn ctrl-slide" aria-label="Eğil ve Kay">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M7 7l5 5 5-5"/>
                 <path d="M7 13l5 5 5-5"/>
                 <line x1="5" y1="21" x2="19" y2="21"/>
             </svg>
             <span>EĞİL</span>
-            <span class="ctrl-sub-tag">BASILI TUT</span>
+            <span class="ctrl-sub-tag">KAY / HIZLI İNİŞ</span>
         </button>
 
         <button id="touch-jump" class="ctrl-btn ctrl-jump" aria-label="Zıpla ve Çift Zıpla">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 11l-5-5-5 5"/>
                 <path d="M17 17l-5-5-5 5"/>
                 <line x1="6" y1="21" x2="18" y2="21"/>
@@ -706,34 +877,45 @@
         </button>
     </div>
 
+    <!-- ANA MENÜ -->
     <div id="menu-screen" class="overlay">
         <div class="panel">
+            <div class="top-wallet-bar">
+                <span>KASA PUANI:</span>
+                <strong id="menu-wallet">0</strong>
+            </div>
             <div class="subtitle">SİBER KAÇIŞ PARKURU</div>
             <h1 class="game-title">NEON KAÇIŞ</h1>
-            <p style="color:#a7b2e6; margin-bottom:20px; font-size:15px;">
-                Engellerin üzerinden atla, lazerlerin altından kay ve ışık portalına ulaş!
+            <p style="color:#a7b2e6; margin-bottom:14px; font-size:14px;">
+                Rampalardan uç, bariyerleri kayarak parçala, kalkan ve mıknatıs topla!
             </p>
 
             <button id="btn-play" class="btn-primary">OYNA</button>
-            <button id="btn-levels" class="btn-secondary">BÖLÜMLER (100)</button>
+
+            <div class="menu-grid-2">
+                <button id="btn-levels" class="btn-secondary" style="margin-bottom:0;">BÖLÜMLER (100)</button>
+                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">KOSTÜM ATÖLYESİ</button>
+            </div>
+            <button id="btn-missions" class="btn-secondary">GÖREVLER &amp; ÖDÜLLER</button>
 
             <div class="controls-hint">
                 <div class="hint-box">
-                    <strong style="color: var(--neon-cyan);">ZIPLA (2x Çift Zıplama)</strong>
+                    <strong style="color: var(--neon-cyan);">ZIPLA (2x) &amp; RAMPALAR</strong>
                     Sağ Buton / Yukarı Kaydır / Boşluk
                 </div>
                 <div class="hint-box">
-                    <strong style="color: var(--neon-pink);">EĞİL &amp; KAY</strong>
-                    Sol Buton (Basılı Tut) / Aşağı Kaydır
+                    <strong style="color: var(--neon-pink);">KAY, KIR &amp; HIZLI İNİŞ</strong>
+                    Sol Buton / Aşağı Kaydır / S
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- BÖLÜMLER -->
     <div id="levels-screen" class="overlay hidden">
         <div class="panel">
-            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:24px;">BÖLÜM SEÇ</h2>
-            <p style="color:#9ba6d6; font-size:14px;">100 bölümlük parkur — yeni bölümleri açmak için tamamla</p>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px;">BÖLÜM SEÇ</h2>
+            <p style="color:#9ba6d6; font-size:13px;">100 bölümlük parkur — ilerledikçe yeni tuzaklar açılır</p>
 
             <div class="page-nav">
                 <button id="btn-prev-page" class="page-btn" type="button">◀ ÖNCEKİ</button>
@@ -742,23 +924,57 @@
             </div>
 
             <div id="levels-grid" class="levels-grid"></div>
+            <button id="btn-reward-unlock" class="btn-reward" type="button">REKLAM İZLE: SIRADAKİ BÖLÜMÜ AÇ</button>
             <button id="btn-back-menu" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
         </div>
     </div>
 
+    <!-- KOSTÜM MAĞAZASI -->
+    <div id="shop-screen" class="overlay hidden">
+        <div class="panel">
+            <div class="top-wallet-bar">
+                <span>KASA PUANI:</span>
+                <strong id="shop-wallet">0</strong>
+            </div>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:4px;">KOSTÜM ATÖLYESİ</h2>
+            <p style="color:#9ba6d6; font-size:13px;">Toplanan puanlarla yeni kostüm ve neon renk teması seç</p>
+
+            <div id="shop-list" class="shop-list"></div>
+            <button id="btn-shop-back" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
+        </div>
+    </div>
+
+    <!-- GÖREVLER -->
+    <div id="missions-screen" class="overlay hidden">
+        <div class="panel">
+            <div class="top-wallet-bar">
+                <span>KASA PUANI:</span>
+                <strong id="missions-wallet">0</strong>
+            </div>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-gold); font-size:22px; margin-bottom:4px;">GÖREVLER</h2>
+            <p style="color:#9ba6d6; font-size:13px;">Hedefleri tamamla ve kasana puan ekle</p>
+
+            <div id="mission-list" class="mission-list"></div>
+            <button id="btn-mission-ad-bonus" class="btn-reward" type="button">REKLAM İZLE: +250 KASA PUANI</button>
+            <button id="btn-missions-back" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
+        </div>
+    </div>
+
+    <!-- DURAKLAT -->
     <div id="pause-screen" class="overlay hidden">
         <div class="panel">
-            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:28px; margin-bottom:18px;">DURAKLATILDI</h2>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:26px; margin-bottom:16px;">DURAKLATILDI</h2>
             <button id="btn-resume" class="btn-primary">DEVAM ET</button>
             <button id="btn-pause-restart" class="btn-secondary">BÖLÜMÜ YENİDEN BAŞLAT</button>
             <button id="btn-pause-menu" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
         </div>
     </div>
 
+    <!-- YANDIN -->
     <div id="gameover-screen" class="overlay hidden">
         <div class="panel">
             <h2 class="status-title-fail">YAKALANDIN!</h2>
-            <p style="color:#b8c2ff; font-size:15px;">Lazer veya bariyere çarptın. Hemen tekrar dene!</p>
+            <p style="color:#b8c2ff; font-size:14px;">Tuzak veya engele çarptın. Hemen tekrar dene!</p>
 
             <div class="stat-summary">
                 <div class="stat-item">
@@ -772,15 +988,17 @@
             </div>
 
             <button id="btn-retry" class="btn-primary">TEKRAR DENE</button>
+            <button id="btn-fail-reward" class="btn-reward" type="button">REKLAM İZLE: +250 PUAN BONUS</button>
             <button id="btn-fail-levels" class="btn-secondary" style="margin-bottom:0;">BÖLÜMLER</button>
         </div>
     </div>
 
+    <!-- BÖLÜM BİTTİ -->
     <div id="win-screen" class="overlay hidden">
         <div class="panel">
             <h2 id="win-title" class="status-title-win">BÖLÜM TAMAMLANDI!</h2>
-            <div id="win-stars" style="font-size:34px; letter-spacing:6px; margin:8px 0;">⭐⭐⭐</div>
-            <p id="win-desc" style="color:#b8c2ff; font-size:15px;">Portala başarıyla ulaştın!</p>
+            <div id="win-stars" style="font-size:32px; letter-spacing:6px; margin:6px 0;">⭐⭐⭐</div>
+            <p id="win-desc" style="color:#b8c2ff; font-size:14px;">Portala başarıyla ulaştın!</p>
 
             <div class="stat-summary">
                 <div class="stat-item">
@@ -800,7 +1018,11 @@
 </div>
 
 <script>
-// Android AdMob Köprü Yardımcıları
+/* ============================================================================
+   1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM YÖNETİMİ
+   ============================================================================ */
+let pendingRewardAction = null;
+
 function showMenuAds() {
     if (window.AndroidAds && typeof window.AndroidAds.showMenuBanner === "function") {
         window.AndroidAds.showMenuBanner();
@@ -819,29 +1041,167 @@ function showLevelEndAd() {
     }
 }
 
-function triggerRewardAd() {
+function requestRewardForAction(actionType) {
+    pendingRewardAction = actionType;
     if (window.AndroidAds && typeof window.AndroidAds.showRewarded === "function") {
         window.AndroidAds.showRewarded();
+    } else {
+        window.onRewardEarned();
     }
 }
 
+function unlockNextLevelForAd() {
+    const nextLevelNum = Math.min(TOTAL_LEVELS, userProgress.unlockedLevel + 1);
+    if (nextLevelNum > userProgress.unlockedLevel) {
+        userProgress.unlockedLevel = nextLevelNum;
+        saveProgress(userProgress);
+    }
+    renderLevelsGrid();
+    startLevel(nextLevelNum - 1);
+    showLevelBanner(`BÖLÜM ${nextLevelNum} AÇILDI!`, "ÖDÜLLÜ REKLAM KİLİDİ AÇTI");
+}
+
+function grantBonusPointsForAd(amount = 250) {
+    userProgress.wallet += amount;
+    score += amount;
+    saveProgress(userProgress);
+    updateWalletDisplays();
+    const hudScore = document.getElementById("hud-score");
+    const failScore = document.getElementById("fail-score");
+    const winScore = document.getElementById("win-score");
+    if (hudScore) hudScore.textContent = score;
+    if (failScore) failScore.textContent = score;
+    if (winScore) winScore.textContent = score;
+    showToast(`+${amount} PUAN BONUS!`);
+}
+
 window.onRewardEarned = function () {
-    if (typeof unlockNextLevelForAd === "function") {
+    const action = pendingRewardAction;
+    pendingRewardAction = null;
+    if (action === "unlock_next_level") {
         unlockNextLevelForAd();
+    } else if (action === "bonus_points") {
+        grantBonusPointsForAd(250);
     }
 };
 
+/* ============================================================================
+   2. TEMEL SABİTLER, KOSTÜMLER & GÖREVLER
+   ============================================================================ */
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
+const STORAGE_KEY = "neon_kacis_save_v3";
 
+const COSTUMES = [
+    {
+        id: "classic_cyber",
+        name: "Klasik Siber",
+        price: 0,
+        primary: "#00f3ff",
+        secondary: "#ff007f",
+        accent: "#ffd700",
+        desc: "Dengeli siber koşucu neon tonları"
+    },
+    {
+        id: "crimson_ronin",
+        name: "Kızıl Ronin",
+        price: 900,
+        primary: "#ff3b6b",
+        secondary: "#ffd700",
+        accent: "#00f3ff",
+        desc: "Alevli kızıl zırh ve altın kıvılcım izi"
+    },
+    {
+        id: "plasma_phantom",
+        name: "Plazma Hayaleti",
+        price: 2000,
+        primary: "#c85cff",
+        secondary: "#00f3ff",
+        accent: "#ff007f",
+        desc: "Mor plazma enerji hattı ve siber gölge"
+    },
+    {
+        id: "golden_prototype",
+        name: "Altın Prototip",
+        price: 3800,
+        primary: "#ffd700",
+        secondary: "#00ff88",
+        accent: "#ff007f",
+        desc: "Üst seviye altın zırh ve zümrüt parlama"
+    }
+];
+
+function createInitialMissions() {
+    return [
+        { id: "m_orbs", title: "Küre Avcısı", desc: "Toplam 35 altın küre topla", target: 35, progress: 0, reward: 250, claimed: false },
+        { id: "m_barriers", title: "Bariyer Parçalayıcı", desc: "Kayarak 6 neon bariyer kır", target: 6, progress: 0, reward: 400, claimed: false },
+        { id: "m_levels", title: "Parkur Fatih'i", desc: "Toplam 3 bölüm tamamla", target: 3, progress: 0, reward: 600, claimed: false }
+    ];
+}
+
+function loadProgress() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v2");
+        if (raw) {
+            const p = JSON.parse(raw);
+            return {
+                unlockedLevel: Math.max(1, Math.min(TOTAL_LEVELS, p.unlockedLevel || 1)),
+                stars: p.stars || {},
+                wallet: Math.max(0, p.wallet || 0),
+                ownedCostumes: Array.isArray(p.ownedCostumes) && p.ownedCostumes.length ? p.ownedCostumes : ["classic_cyber"],
+                equippedCostume: p.equippedCostume || "classic_cyber",
+                completedLevelsCount: p.completedLevelsCount || 0,
+                missions: Array.isArray(p.missions) && p.missions.length === 3 ? p.missions : createInitialMissions()
+            };
+        }
+    } catch (e) {}
+    return {
+        unlockedLevel: 1,
+        stars: {},
+        wallet: 0,
+        ownedCostumes: ["classic_cyber"],
+        equippedCostume: "classic_cyber",
+        completedLevelsCount: 0,
+        missions: createInitialMissions()
+    };
+}
+
+function saveProgress(data) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+}
+
+let userProgress = loadProgress();
+let currentLevelPage = 0;
+
+function getActiveCostume() {
+    return COSTUMES.find(c => c.id === userProgress.equippedCostume) || COSTUMES[0];
+}
+
+function updateWalletDisplays() {
+    ["menu-wallet", "shop-wallet", "missions-wallet", "hud-wallet"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = userProgress.wallet;
+    });
+}
+
+function advanceMission(missionId, amount = 1) {
+    const m = userProgress.missions.find(item => item.id === missionId);
+    if (!m || m.claimed) return;
+    m.progress = Math.min(m.target, m.progress + amount);
+    saveProgress(userProgress);
+}
+
+/* ============================================================================
+   3. PWA / MOBİL PAKETLEME & SES / SYNTH MÜZİK MOTORU
+   ============================================================================ */
 (function setupMobileAppPackaging() {
     document.addEventListener("contextmenu", (e) => e.preventDefault());
     let lastTouchEnd = 0;
     document.addEventListener("touchend", (e) => {
         const now = Date.now();
-        if (now - lastTouchEnd <= 280) {
-            e.preventDefault();
-        }
+        if (now - lastTouchEnd <= 280) e.preventDefault();
         lastTouchEnd = now;
     }, { passive: false });
 
@@ -859,27 +1219,7 @@ const LEVELS_PER_PAGE = 10;
 
         ictx.strokeStyle = "#00f3ff";
         ictx.lineWidth = 18;
-        ictx.shadowBlur = 24;
-        ictx.shadowColor = "#00f3ff";
         ictx.strokeRect(28, 28, 456, 456);
-
-        ictx.strokeStyle = "#ff007f";
-        ictx.shadowColor = "#ff007f";
-        ictx.lineWidth = 28;
-        ictx.lineCap = "round";
-        ictx.beginPath();
-        ictx.moveTo(85, 290);
-        ictx.quadraticCurveTo(175, 240, 250, 275);
-        ictx.stroke();
-
-        ictx.fillStyle = "#070514";
-        ictx.strokeStyle = "#00f3ff";
-        ictx.shadowColor = "#00f3ff";
-        ictx.lineWidth = 14;
-        ictx.beginPath();
-        ictx.arc(285, 235, 92, 0, Math.PI * 2);
-        ictx.fill();
-        ictx.stroke();
 
         ictx.fillStyle = "#ffffff";
         ictx.beginPath();
@@ -891,56 +1231,30 @@ const LEVELS_PER_PAGE = 10;
         ictx.fill();
 
         const iconDataUrl = iconCanvas.toDataURL("image/png");
-
-        const linkIcon = document.createElement("link");
-        linkIcon.rel = "icon";
-        linkIcon.type = "image/png";
-        linkIcon.href = iconDataUrl;
-        document.head.appendChild(linkIcon);
-
-        const appleIcon = document.createElement("link");
-        appleIcon.rel = "apple-touch-icon";
-        appleIcon.href = iconDataUrl;
-        document.head.appendChild(appleIcon);
-
         const manifestObj = {
             name: "NEON KAÇIŞ",
             short_name: "NEON KAÇIŞ",
-            description: "100 bölümlük siber ninja engelli koşu ve kaçış oyunu.",
             start_url: "./",
             display: "fullscreen",
             orientation: "landscape",
             background_color: "#070514",
             theme_color: "#070514",
-            icons: [
-                {
-                    src: iconDataUrl,
-                    sizes: "512x512",
-                    type: "image/png",
-                    purpose: "any maskable"
-                }
-            ]
+            icons: [{ src: iconDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }]
         };
         const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest";
-        manifestLink.href = manifestUrl;
-        document.head.appendChild(manifestLink);
-    } catch (e) {
-        console.warn("Uygulama manifesti oluşturulamadı:", e);
-    }
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(link);
+    } catch (e) {}
 })();
 
 function requestNativeFullScreen() {
     try {
         const docEl = document.documentElement;
         if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-            if (docEl.requestFullscreen) {
-                docEl.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
-            } else if (docEl.webkitRequestFullscreen) {
-                docEl.webkitRequestFullscreen();
-            }
+            if (docEl.requestFullscreen) docEl.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+            else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
         }
         if (screen.orientation && screen.orientation.lock) {
             screen.orientation.lock("landscape").catch(() => {});
@@ -950,9 +1264,7 @@ function requestNativeFullScreen() {
 
 function triggerHaptic(pattern) {
     try {
-        if (navigator.vibrate) {
-            navigator.vibrate(pattern);
-        }
+        if (navigator.vibrate) navigator.vibrate(pattern);
     } catch (e) {}
 }
 
@@ -960,18 +1272,50 @@ class SoundEngine {
     constructor() {
         this.ctx = null;
         this.muted = false;
+        this.musicEnabled = true;
+        this.musicTimer = null;
+        this.stepIdx = 0;
     }
 
     init() {
         if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-                this.ctx = new AudioCtx();
-            }
+            if (AudioCtx) this.ctx = new AudioCtx();
         }
         if (this.ctx && this.ctx.state === "suspended") {
-            this.ctx.resume();
+            this.ctx.resume().catch(() => {});
         }
+        if (this.musicEnabled && !this.musicTimer) {
+            this.startSynthLoop();
+        }
+    }
+
+    startSynthLoop() {
+        if (this.musicTimer) clearInterval(this.musicTimer);
+        const notes = [110, 110, 146.83, 130.81, 98, 98, 130.81, 146.83];
+        this.musicTimer = setInterval(() => {
+            if (this.muted || !this.musicEnabled || !this.ctx || currentState !== STATE.PLAYING) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(notes[this.stepIdx % notes.length], now);
+            gain.gain.setValueAtTime(0.032, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.17);
+            this.stepIdx++;
+        }, 190);
+    }
+
+    toggleMusic() {
+        this.musicEnabled = !this.musicEnabled;
+        if (this.musicEnabled) {
+            this.init();
+        }
+        return this.musicEnabled;
     }
 
     toggleMute() {
@@ -979,129 +1323,74 @@ class SoundEngine {
         return this.muted;
     }
 
-    playJump(isDouble = false) {
+    tone(type, f1, f2, dur, vol) {
         if (this.muted) return;
         this.init();
         if (!this.ctx) return;
-
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-
-        osc.type = isDouble ? "triangle" : "sine";
-        const startFreq = isDouble ? 360 : 220;
-        const endFreq = isDouble ? 780 : 540;
-
-        osc.frequency.setValueAtTime(startFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.16);
-
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, now);
+        if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.18);
+        osc.stop(now + dur + 0.01);
+    }
+
+    playJump(isDouble = false) {
+        this.tone(isDouble ? "triangle" : "sine", isDouble ? 360 : 220, isDouble ? 780 : 540, 0.16, 0.17);
+    }
+
+    playPadBoost() {
+        this.tone("triangle", 280, 960, 0.24, 0.2);
     }
 
     playSlide() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
+        this.tone("sawtooth", 240, 95, 0.14, 0.11);
+    }
 
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
+    playBreakBarrier() {
+        this.tone("square", 520, 140, 0.18, 0.15);
+    }
 
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.exponentialRampToValueAtTime(95, now + 0.14);
+    playPowerUp() {
+        this.tone("sine", 440, 880, 0.22, 0.16);
+    }
 
-        gain.gain.setValueAtTime(0.11, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.16);
+    playShieldBreak() {
+        this.tone("sawtooth", 340, 80, 0.25, 0.2);
     }
 
     playOrb(combo = 1) {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = "sine";
-        const baseFreq = 580 + Math.min(combo, 10) * 45;
-        osc.frequency.setValueAtTime(baseFreq, now);
-        osc.frequency.setValueAtTime(baseFreq * 1.35, now + 0.05);
-
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.17);
+        const base = 580 + Math.min(combo, 10) * 45;
+        this.tone("sine", base, base * 1.35, 0.14, 0.13);
     }
 
     playCrash() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(170, now);
-        osc.frequency.exponentialRampToValueAtTime(34, now + 0.35);
-
-        gain.gain.setValueAtTime(0.28, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.37);
+        this.tone("sawtooth", 170, 34, 0.35, 0.26);
     }
 
     playWin() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-
-        const notes = [523.25, 659.25, 783.99, 1046.50];
-        notes.forEach((freq, idx) => {
-            const now = this.ctx.currentTime + idx * 0.09;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.16, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.29);
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+            setTimeout(() => this.tone("triangle", freq, freq, 0.22, 0.15), idx * 85);
         });
     }
 }
 
 const sound = new SoundEngine();
 
+/* ============================================================================
+   4. BÖLÜM, ENGELLER, RAMPALAR & GÜÇLENDİRME ÜRETİCİ
+   ============================================================================ */
 const BASE_PLAYER_PHYSICS = {
     gravity: 2350,
     jumpForce: 780,
     doubleJumpForce: 690,
+    padJumpForce: 1030,
     slideHeight: 25
 };
 
@@ -1119,6 +1408,8 @@ const OBSTACLE_TYPES = [
     "spike",
     "laser",
     "saw",
+    "breakable_barrier",
+    "jump_pad",
     "block",
     "drone",
     "pulse_gate",
@@ -1130,49 +1421,44 @@ const OBSTACLE_TYPES = [
 ];
 
 const COMBO_SEQUENCES = [
-    ["saw", "laser", "step_pillar"],
-    ["pulse_gate", "double_spike", "wave_drone"],
-    ["tall_wall", "saw", "laser_long"],
-    ["wave_drone", "pulse_gate", "spike", "saw"],
-    ["step_pillar", "laser_long", "wave_drone"],
-    ["saw", "pulse_gate", "tall_wall", "laser"]
+    ["breakable_barrier", "jump_pad", "saw", "laser"],
+    ["jump_pad", "laser", "breakable_barrier", "step_pillar"],
+    ["pulse_gate", "breakable_barrier", "double_spike", "wave_drone"],
+    ["tall_wall", "jump_pad", "saw", "laser_long"],
+    ["wave_drone", "breakable_barrier", "pulse_gate", "spike"],
+    ["step_pillar", "laser_long", "jump_pad", "wave_drone"]
 ];
+
+const POWERUP_TYPES = ["shield", "magnet", "double_score"];
 
 function getJumpReachMetrics(phys = BASE_PLAYER_PHYSICS) {
     const singleJumpHeight = (phys.jumpForce * phys.jumpForce) / (2 * phys.gravity);
     const doubleJumpHeight =
         singleJumpHeight + (phys.doubleJumpForce * phys.doubleJumpForce) / (2 * phys.gravity);
-    const safeCeiling = doubleJumpHeight * 0.85;
-
-    return {
-        singleJumpHeight,
-        doubleJumpHeight,
-        safeCeiling
-    };
+    const safeCeiling = doubleJumpHeight * 0.88;
+    return { singleJumpHeight, doubleJumpHeight, safeCeiling };
 }
 
 function buildDeterministicPattern(levelNumber, speed, length) {
     const pattern = [];
     const t = (levelNumber - 1) / Math.max(1, TOTAL_LEVELS - 1);
 
-    const startGap = 400;
-    const endGap = 205;
-    const baseGap = Math.max(195, startGap - Math.pow(t, 0.72) * (startGap - endGap));
+    const startGap = 395;
+    const endGap = 210;
+    const baseGap = Math.max(200, startGap - Math.pow(t, 0.72) * (startGap - endGap));
 
-    let cursor = Math.max(420, 560 - t * 140);
+    let cursor = Math.max(410, 540 - t * 130);
     let step = 0;
 
     const seqIndex = (levelNumber * 3 + Math.floor(levelNumber / 2)) % COMBO_SEQUENCES.length;
     const activeSeq = COMBO_SEQUENCES[seqIndex];
-
     const unlockedPoolSize =
-        levelNumber === 1 ? 4 :
-        levelNumber <= 3 ? 6 :
-        levelNumber <= 6 ? 9 : OBSTACLE_TYPES.length;
+        levelNumber === 1 ? 6 :
+        levelNumber <= 3 ? 8 :
+        levelNumber <= 6 ? 11 : OBSTACLE_TYPES.length;
 
     while (cursor < length - 500) {
         step++;
-
         let type;
         if (step % 2 === 1) {
             const candidate = activeSeq[(step + levelNumber) % activeSeq.length];
@@ -1183,7 +1469,6 @@ function buildDeterministicPattern(levelNumber, speed, length) {
         } else {
             const mixIdx = (levelNumber * 29 + step * 43 + Math.floor(step / 2) * 13) % unlockedPoolSize;
             type = OBSTACLE_TYPES[mixIdx];
-
             const prevType = pattern.length > 0 ? pattern[pattern.length - 1].type : null;
             if (type === prevType && unlockedPoolSize > 1) {
                 type = OBSTACLE_TYPES[(mixIdx + 2) % unlockedPoolSize];
@@ -1193,10 +1478,10 @@ function buildDeterministicPattern(levelNumber, speed, length) {
         pattern.push({ d: Math.round(cursor), type });
 
         const isFastCombo = step % 2 === 0;
-        const rhythmFactor = isFastCombo ? 0.88 : 1.0;
-        const jitterAmp = 24 + t * 40;
+        const rhythmFactor = isFastCombo ? 0.9 : 1.0;
+        const jitterAmp = 24 + t * 38;
         const jitter = (((step * 17 + levelNumber * 11) % 5) - 2) * (jitterAmp / 2);
-        const minSafeGap = Math.max(190, speed * 0.34);
+        const minSafeGap = Math.max(195, speed * 0.34);
 
         cursor += Math.max(minSafeGap, baseGap * rhythmFactor + jitter);
     }
@@ -1212,19 +1497,11 @@ function buildLevelConfig(levelNumber) {
     const name = sector === 1 ? baseName : `${baseName} S${sector}`;
     const color = LEVEL_COLORS[(lvl - 1) % LEVEL_COLORS.length];
 
-    const baseSpeed = 465;
-    const linearBoost = (lvl - 1) * 9;
-    const curveBoost = Math.pow(t, 1.1) * 420;
-    const sectorBoost = (sector - 1) * 28;
-    const speed = Math.round(baseSpeed + linearBoost + curveBoost + sectorBoost);
-
+    const speed = Math.round(465 + (lvl - 1) * 9 + Math.pow(t, 1.1) * 420 + (sector - 1) * 28);
     const length = Math.round(3600 + (lvl - 1) * 75);
 
-    let hint = "YENİ SİBER ENGELLER VE YÜKSEK HIZ!";
-    if (lvl === 1) hint = "TESTERELER, LAZERLER VE DİKENLER BAŞLADI";
-    else if (lvl <= 4) hint = "HIZ YÜKSELİYOR — ZAMANLAMANI KORU";
-    else if (lvl <= 10) hint = "SERT TEMPO — KOMBİNASYONLARA DİKKAT";
-    else hint = `SEKTÖR ${sector} — YÜKSEK HIZ VE YOĞUN PARKUR`;
+    let hint = `SEKTÖR ${sector} — RAMPALAR, KIRILAN BARIYERLER VE GÜÇLENDİRMELER`;
+    if (lvl === 1) hint = "KAYARAK BARIYER KIR • RAMPADAN UÇ • GÜÇLENDİRME KAP";
 
     return {
         id: lvl,
@@ -1239,38 +1516,9 @@ function buildLevelConfig(levelNumber) {
 
 const LEVELS = Array.from({ length: TOTAL_LEVELS }, (_, i) => buildLevelConfig(i + 1));
 
-const STORAGE_KEY = "neon_kacis_save_v2";
-
-function loadProgress() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v1");
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            return {
-                unlockedLevel: Math.max(1, Math.min(TOTAL_LEVELS, parsed.unlockedLevel || 1)),
-                stars: parsed.stars || {}
-            };
-        }
-    } catch (e) {
-        console.warn("Kayıt okunamadı:", e);
-    }
-    return {
-        unlockedLevel: 1,
-        stars: {}
-    };
-}
-
-function saveProgress(data) {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (e) {
-        console.warn("Kayıt yazılamadı:", e);
-    }
-}
-
-let userProgress = loadProgress();
-let currentLevelPage = 0;
-
+/* ============================================================================
+   5. CANVAS, OYUN DURUMU & GÜÇLENDİRMELER
+   ============================================================================ */
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -1297,8 +1545,18 @@ let gridOffset = 0;
 let bgOffsetFar = 0;
 let bgOffsetNear = 0;
 let bannerTimeout = null;
+let toastTimeout = null;
 let winTimeout = null;
 let failTimeout = null;
+
+// Aktif güçlendirme durumları
+const powerups = {
+    shields: 0,
+    magnetTimer: 0,
+    magnetMax: 8.0,
+    doubleTimer: 0,
+    doubleMax: 8.0
+};
 
 const player = {
     x: 110,
@@ -1311,11 +1569,13 @@ const player = {
     gravity: BASE_PLAYER_PHYSICS.gravity,
     jumpForce: -BASE_PLAYER_PHYSICS.jumpForce,
     doubleJumpForce: -BASE_PLAYER_PHYSICS.doubleJumpForce,
+    padJumpForce: -BASE_PLAYER_PHYSICS.padJumpForce,
     jumpsLeft: 2,
     isGrounded: true,
     isSliding: false,
     slideHold: false,
     slideTimer: 0,
+    invulnTimer: 0,
     trail: [],
     scarfPoints: [],
     runCycle: 0
@@ -1323,9 +1583,49 @@ const player = {
 
 let obstacles = [];
 let orbs = [];
+let powerupItems = [];
 let particles = [];
 let skylineFar = [];
 let skylineNear = [];
+
+function showToast(text) {
+    const el = document.getElementById("callout-toast");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add("show");
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.remove("show"), 950);
+}
+
+function addScore(points) {
+    const mult = powerups.doubleTimer > 0 ? 2 : 1;
+    score += Math.round(points * mult);
+    document.getElementById("hud-score").textContent = score;
+}
+
+function updatePowerupHud() {
+    const wrap = document.getElementById("powerup-hud");
+    if (currentState !== STATE.PLAYING) {
+        wrap.classList.add("hidden");
+        return;
+    }
+    const anyActive = powerups.shields > 0 || powerups.magnetTimer > 0 || powerups.doubleTimer > 0;
+    wrap.classList.toggle("hidden", !anyActive);
+
+    const pShield = document.getElementById("pill-shield");
+    pShield.classList.toggle("hidden", powerups.shields <= 0);
+    document.getElementById("shield-count").textContent = powerups.shields;
+
+    const pMagnet = document.getElementById("pill-magnet");
+    pMagnet.classList.toggle("hidden", powerups.magnetTimer <= 0);
+    document.getElementById("bar-magnet").style.width =
+        `${Math.max(0, (powerups.magnetTimer / powerups.magnetMax) * 100)}%`;
+
+    const pDouble = document.getElementById("pill-double");
+    pDouble.classList.toggle("hidden", powerups.doubleTimer <= 0);
+    document.getElementById("bar-double").style.width =
+        `${Math.max(0, (powerups.doubleTimer / powerups.doubleMax) * 100)}%`;
+}
 
 function anchorEntitiesToGround() {
     const reach = getJumpReachMetrics(BASE_PLAYER_PHYSICS);
@@ -1333,17 +1633,22 @@ function anchorEntitiesToGround() {
     const maxLift = Math.max(48, reach.safeCeiling);
 
     obstacles.forEach((obs) => {
+        if (obs.broken) return;
         if (
             obs.type === "spike" ||
             obs.type === "block" ||
             obs.type === "tall_wall" ||
             obs.type === "saw" ||
             obs.type === "pulse_gate" ||
-            obs.type === "step_pillar"
+            obs.type === "step_pillar" ||
+            obs.type === "jump_pad"
         ) {
-            const safeH = Math.min(obs.h, reach.singleJumpHeight * 0.78);
+            const safeH = obs.type === "jump_pad" ? 18 : Math.min(obs.h, reach.singleJumpHeight * 0.78);
             obs.h = safeH;
             obs.y = groundY - safeH;
+        } else if (obs.type === "breakable_barrier") {
+            obs.h = 34;
+            obs.y = groundY - obs.h;
         } else if (obs.type === "laser" || obs.type === "laser_long") {
             const safeBottom = groundY - crouchClearance;
             const maxLaserH = Math.max(54, safeBottom - (groundY - maxLift));
@@ -1367,6 +1672,12 @@ function anchorEntitiesToGround() {
         }
     });
 
+    powerupItems.forEach((item) => {
+        if (item.offsetFromGround !== undefined) {
+            item.y = groundY - item.offsetFromGround;
+        }
+    });
+
     if (player.isGrounded) {
         player.y = groundY - player.height;
     } else if (player.y + player.height > groundY) {
@@ -1380,14 +1691,9 @@ function anchorEntitiesToGround() {
 function syncOrientationOverlay() {
     const isLandscape =
         window.innerWidth > window.innerHeight ||
-        (screen.orientation &&
-            screen.orientation.type &&
-            screen.orientation.type.startsWith("landscape"));
-
+        (screen.orientation && screen.orientation.type && screen.orientation.type.startsWith("landscape"));
     const rotateOverlay = document.getElementById("rotate-overlay");
-    if (rotateOverlay) {
-        rotateOverlay.style.display = isLandscape ? "none" : "";
-    }
+    if (rotateOverlay) rotateOverlay.style.display = isLandscape ? "none" : "";
 }
 
 function resizeCanvas() {
@@ -1398,7 +1704,6 @@ function resizeCanvas() {
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     groundY = Math.min(height * 0.76, height - 125);
-
     anchorEntitiesToGround();
     syncOrientationOverlay();
 }
@@ -1459,6 +1764,7 @@ function buildLevel(levelIdx) {
 
     obstacles = [];
     orbs = [];
+    powerupItems = [];
     particles = [];
 
     distanceTraveled = 0;
@@ -1470,6 +1776,11 @@ function buildLevel(levelIdx) {
     bgOffsetFar = 0;
     bgOffsetNear = 0;
 
+    powerups.shields = 0;
+    powerups.magnetTimer = 0;
+    powerups.doubleTimer = 0;
+    updatePowerupHud();
+
     player.x = Math.max(75, Math.min(130, width * 0.16));
     player.width = player.baseWidth;
     player.height = player.baseHeight;
@@ -1480,6 +1791,7 @@ function buildLevel(levelIdx) {
     player.isSliding = false;
     player.slideHold = false;
     player.slideTimer = 0;
+    player.invulnTimer = 0;
     player.trail = [];
     player.scarfPoints = [];
     for (let s = 0; s < 7; s++) {
@@ -1489,131 +1801,75 @@ function buildLevel(levelIdx) {
     lvl.pattern.forEach((item, idx) => {
         const obsX = player.x + item.d;
 
-        if (item.type === "spike") {
-            const h = Math.min(40, reach.singleJumpHeight * 0.35);
+        if (item.type === "jump_pad") {
             obstacles.push({
-                type: "spike",
+                type: "jump_pad",
                 x: obsX,
-                y: groundY - h,
-                w: 36,
-                h,
-                color: "#ff007f"
+                y: groundY - 18,
+                w: 44,
+                h: 18,
+                used: false,
+                color: "#00ff88"
             });
+            addAnchoredOrb(obsX + 65, 118, 10);
+            addAnchoredOrb(obsX + 110, 134, 10);
+            addAnchoredOrb(obsX + 155, 118, 10);
+        } else if (item.type === "breakable_barrier") {
+            obstacles.push({
+                type: "breakable_barrier",
+                x: obsX,
+                y: groundY - 34,
+                w: 24,
+                h: 34,
+                broken: false,
+                color: "#00f3ff"
+            });
+            addAnchoredOrb(obsX + 35, 18, 9);
+        } else if (item.type === "spike") {
+            const h = Math.min(40, reach.singleJumpHeight * 0.35);
+            obstacles.push({ type: "spike", x: obsX, y: groundY - h, w: 36, h, color: "#ff007f" });
             addAnchoredOrb(obsX + 18, h + 58, 10);
         } else if (item.type === "saw") {
             const h = 38;
-            obstacles.push({
-                type: "saw",
-                x: obsX,
-                y: groundY - h,
-                w: 38,
-                h,
-                spin: idx * 0.9,
-                color: "#ff2a85"
-            });
+            obstacles.push({ type: "saw", x: obsX, y: groundY - h, w: 38, h, spin: idx * 0.9, color: "#ff2a85" });
             addAnchoredOrb(obsX + 19, h + 62, 10);
         } else if (item.type === "pulse_gate") {
             const h = Math.min(92, reach.singleJumpHeight * 0.76);
-            obstacles.push({
-                type: "pulse_gate",
-                x: obsX,
-                y: groundY - h,
-                w: 32,
-                h,
-                color: "#b537f2"
-            });
+            obstacles.push({ type: "pulse_gate", x: obsX, y: groundY - h, w: 32, h, color: "#b537f2" });
             addAnchoredOrb(obsX + 16, h + 58, 10);
         } else if (item.type === "step_pillar") {
             const h = Math.min(74, reach.singleJumpHeight * 0.66);
-            obstacles.push({
-                type: "step_pillar",
-                x: obsX,
-                y: groundY - h,
-                w: 30,
-                h,
-                color: "#00f3ff"
-            });
+            obstacles.push({ type: "step_pillar", x: obsX, y: groundY - h, w: 30, h, color: "#00f3ff" });
             addAnchoredOrb(obsX + 15, h + 64, 10);
         } else if (item.type === "wave_drone") {
             const h = 30;
             const droneLift = Math.min(maxLift - h, Math.max(48, reach.singleJumpHeight * 0.62));
             const baseY = groundY - droneLift - h;
-            obstacles.push({
-                type: "wave_drone",
-                x: obsX,
-                baseY,
-                y: baseY,
-                w: 52,
-                h,
-                phase: idx * 1.7,
-                color: "#ffd700"
-            });
+            obstacles.push({ type: "wave_drone", x: obsX, baseY, y: baseY, w: 52, h, phase: idx * 1.7, color: "#ffd700" });
             addAnchoredOrb(obsX + 26, droneLift + h + 46, 10);
         } else if (item.type === "double_spike") {
             const h = Math.min(40, reach.singleJumpHeight * 0.35);
-            obstacles.push({
-                type: "spike",
-                x: obsX,
-                y: groundY - h,
-                w: 34,
-                h,
-                color: "#ff007f"
-            });
-            obstacles.push({
-                type: "spike",
-                x: obsX + 36,
-                y: groundY - h,
-                w: 34,
-                h,
-                color: "#ff007f"
-            });
+            obstacles.push({ type: "spike", x: obsX, y: groundY - h, w: 34, h, color: "#ff007f" });
+            obstacles.push({ type: "spike", x: obsX + 36, y: groundY - h, w: 34, h, color: "#ff007f" });
             addAnchoredOrb(obsX + 35, h + 72, 10);
         } else if (item.type === "block") {
             const h = Math.min(48, reach.singleJumpHeight * 0.42);
-            obstacles.push({
-                type: "block",
-                x: obsX,
-                y: groundY - h,
-                w: 44,
-                h,
-                color: "#ff3b6b"
-            });
+            obstacles.push({ type: "block", x: obsX, y: groundY - h, w: 44, h, color: "#ff3b6b" });
             addAnchoredOrb(obsX + 22, h + 64, 10);
         } else if (item.type === "tall_wall") {
             const h = Math.min(82, reach.singleJumpHeight * 0.72);
-            obstacles.push({
-                type: "block",
-                x: obsX,
-                y: groundY - h,
-                w: 46,
-                h,
-                color: "#ff9900"
-            });
+            obstacles.push({ type: "block", x: obsX, y: groundY - h, w: 46, h, color: "#ff9900" });
             addAnchoredOrb(obsX + 23, h + 66, 11);
         } else if (item.type === "laser") {
             const safeBottom = groundY - crouchClearance;
             const h = Math.min(82, Math.max(54, safeBottom - (groundY - maxLift)));
-            obstacles.push({
-                type: "laser",
-                x: obsX,
-                y: safeBottom - h,
-                w: 58,
-                h,
-                color: "#ff007f"
-            });
+            obstacles.push({ type: "laser", x: obsX, y: safeBottom - h, w: 58, h, color: "#ff007f" });
             addAnchoredOrb(obsX + 15, 18, 9);
             addAnchoredOrb(obsX + 45, 18, 9);
         } else if (item.type === "laser_long") {
             const safeBottom = groundY - crouchClearance;
             const h = Math.min(82, Math.max(54, safeBottom - (groundY - maxLift)));
-            obstacles.push({
-                type: "laser",
-                x: obsX,
-                y: safeBottom - h,
-                w: 115,
-                h,
-                color: "#ff007f"
-            });
+            obstacles.push({ type: "laser", x: obsX, y: safeBottom - h, w: 115, h, color: "#ff007f" });
             addAnchoredOrb(obsX + 25, 18, 9);
             addAnchoredOrb(obsX + 60, 18, 9);
             addAnchoredOrb(obsX + 95, 18, 9);
@@ -1621,17 +1877,22 @@ function buildLevel(levelIdx) {
             const h = 32;
             const droneLift = Math.min(maxLift - h, Math.max(42, reach.singleJumpHeight * 0.55));
             const baseY = groundY - droneLift - h;
-            obstacles.push({
-                type: "drone",
-                x: obsX,
-                baseY,
-                y: baseY,
-                w: 44,
-                h,
-                phase: idx * 1.4,
-                color: "#00ff88"
-            });
+            obstacles.push({ type: "drone", x: obsX, baseY, y: baseY, w: 44, h, phase: idx * 1.4, color: "#00ff88" });
             addAnchoredOrb(obsX + 22, droneLift + h + 52, 10);
+        }
+
+        // Her 5 engelde bir güçlendirme küresi yerleştir
+        if (idx > 0 && idx % 5 === 0) {
+            const pType = POWERUP_TYPES[(idx + lvl) % POWERUP_TYPES.length];
+            const offset = 58;
+            powerupItems.push({
+                type: pType,
+                x: obsX + 110,
+                offsetFromGround: offset,
+                y: groundY - offset,
+                r: 14,
+                collected: false
+            });
         }
 
         if (idx < lvl.pattern.length - 1) {
@@ -1650,6 +1911,7 @@ function buildLevel(levelIdx) {
     document.getElementById("hud-percent").textContent = "%0";
     document.getElementById("progress-fill").style.width = "0%";
     document.getElementById("hud-score").textContent = "0";
+    updateWalletDisplays();
 
     showLevelBanner(`BÖLÜM ${lvl.id}: ${lvl.name}`, lvl.hint);
 }
@@ -1660,18 +1922,18 @@ function showLevelBanner(title, sub) {
     document.getElementById("banner-sub").textContent = sub;
     banner.classList.add("show");
     if (bannerTimeout) clearTimeout(bannerTimeout);
-    bannerTimeout = setTimeout(() => {
-        banner.classList.remove("show");
-    }, 2200);
+    bannerTimeout = setTimeout(() => banner.classList.remove("show"), 2200);
 }
 
+/* ============================================================================
+   6. KONTROLLER (ZIPLA, ÇİFT ZIPLA, KAYMA & HAVADA HIZLI İNİŞ)
+   ============================================================================ */
 function triggerJump() {
     if (currentState !== STATE.PLAYING) return;
     sound.init();
+    const costume = getActiveCostume();
 
-    if (player.isSliding) {
-        stopSlide();
-    }
+    if (player.isSliding) stopSlide();
 
     if (player.isGrounded) {
         player.vy = player.jumpForce;
@@ -1679,34 +1941,36 @@ function triggerJump() {
         player.jumpsLeft = 1;
         sound.playJump(false);
         triggerHaptic(14);
-        spawnBurst(player.x + player.width / 2, groundY, "#00f3ff", 12);
+        spawnBurst(player.x + player.width / 2, groundY, costume.primary, 12);
     } else if (player.jumpsLeft > 0) {
         player.vy = player.doubleJumpForce;
         player.jumpsLeft--;
         sound.playJump(true);
         triggerHaptic([12, 20, 18]);
-        spawnBurst(player.x + player.width / 2, player.y + player.height, "#ff007f", 14);
+        spawnBurst(player.x + player.width / 2, player.y + player.height, costume.secondary, 14);
     }
 }
 
 function startSlide(hold = false) {
     if (currentState !== STATE.PLAYING) return;
     sound.init();
+    const costume = getActiveCostume();
 
     if (hold) player.slideHold = true;
 
+    // Havadayken basılırsa hızlı iniş (Fast-Fall)
     if (!player.isGrounded) {
-        player.vy = Math.max(player.vy + 680, 680);
+        player.vy = Math.max(player.vy + 760, 760);
     }
 
     if (!player.isSliding) {
         sound.playSlide();
         triggerHaptic(16);
-        spawnBurst(player.x + 10, groundY - 8, "#ff007f", 8);
+        spawnBurst(player.x + 10, groundY - 8, costume.secondary, 8);
     }
 
     player.isSliding = true;
-    player.slideTimer = 0.52;
+    player.slideTimer = 0.54;
     player.height = BASE_PLAYER_PHYSICS.slideHeight;
     player.width = 48;
     if (player.isGrounded) {
@@ -1812,13 +2076,15 @@ window.addEventListener("keyup", (e) => {
     }
 });
 
+/* ============================================================================
+   7. FİZİK, ÇARPIŞMALAR & OYUN DÖNGÜSÜ
+   ============================================================================ */
 function spawnBurst(x, y, color, count = 12) {
     for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 70 + Math.random() * 260;
         particles.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 40,
             size: 2.5 + Math.random() * 4,
@@ -1833,6 +2099,44 @@ function checkAABB(ax, ay, aw, ah, bx, by, bw, bh) {
     return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
 }
 
+function activatePowerup(type) {
+    sound.playPowerUp();
+    triggerHaptic([15, 15, 25]);
+    if (type === "shield") {
+        powerups.shields = Math.min(2, powerups.shields + 1);
+        showToast("PLAZMA KALKANI AKTİF!");
+        spawnBurst(player.x + 18, player.y + 24, "#00f3ff", 16);
+    } else if (type === "magnet") {
+        powerups.magnetTimer = powerups.magnetMax;
+        showToast("SİBER MIKNATIS AKTİF!");
+        spawnBurst(player.x + 18, player.y + 24, "#b537f2", 16);
+    } else if (type === "double_score") {
+        powerups.doubleTimer = powerups.doubleMax;
+        showToast("2X PUAN AKTİF!");
+        spawnBurst(player.x + 18, player.y + 24, "#ffd700", 16);
+    }
+    updatePowerupHud();
+}
+
+function absorbHitOrCrash(obs) {
+    if (player.invulnTimer > 0) return;
+
+    if (powerups.shields > 0) {
+        powerups.shields--;
+        player.invulnTimer = 1.0;
+        shakeTime = 0.22;
+        shakeIntensity = 8;
+        sound.playShieldBreak();
+        showToast("KALKAN ENGELLENDİ!");
+        spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, "#00f3ff", 24);
+        obs.x = -200;
+        updatePowerupHud();
+        return;
+    }
+
+    handlePlayerCrash();
+}
+
 function update(dt) {
     if (currentState !== STATE.PLAYING) {
         updateParticles(dt);
@@ -1841,6 +2145,19 @@ function update(dt) {
 
     const lvl = LEVELS[currentLevelIndex];
     const speed = lvl.speed;
+    const costume = getActiveCostume();
+
+    if (player.invulnTimer > 0) {
+        player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+    }
+
+    if (powerups.magnetTimer > 0) {
+        powerups.magnetTimer = Math.max(0, powerups.magnetTimer - dt);
+    }
+    if (powerups.doubleTimer > 0) {
+        powerups.doubleTimer = Math.max(0, powerups.doubleTimer - dt);
+    }
+    updatePowerupHud();
 
     distanceTraveled += speed * dt;
     gridOffset = (gridOffset + speed * dt) % 60;
@@ -1863,13 +2180,9 @@ function update(dt) {
         player.isGrounded = false;
     }
 
-    if (player.isSliding) {
-        if (!player.slideHold) {
-            player.slideTimer -= dt;
-            if (player.slideTimer <= 0) {
-                stopSlide();
-            }
-        }
+    if (player.isSliding && !player.slideHold) {
+        player.slideTimer -= dt;
+        if (player.slideTimer <= 0) stopSlide();
     }
 
     player.runCycle += dt * (speed * 0.036);
@@ -1881,7 +2194,7 @@ function update(dt) {
             vx: -speed * 0.45 - Math.random() * 120,
             vy: -40 - Math.random() * 90,
             size: 2.2 + Math.random() * 2.5,
-            color: Math.random() > 0.4 ? "#ff007f" : "#ffd700",
+            color: Math.random() > 0.4 ? costume.secondary : costume.accent,
             alpha: 1,
             life: 0.22 + Math.random() * 0.15
         });
@@ -1890,9 +2203,7 @@ function update(dt) {
     const anchorX = player.isSliding ? player.x + 14 : player.x + 12;
     const anchorY = player.isSliding ? player.y + 8 : player.y + 17;
     if (player.scarfPoints.length === 0) {
-        for (let s = 0; s < 7; s++) {
-            player.scarfPoints.push({ x: anchorX - s * 8, y: anchorY });
-        }
+        for (let s = 0; s < 7; s++) player.scarfPoints.push({ x: anchorX - s * 8, y: anchorY });
     }
     player.scarfPoints[0].x = anchorX;
     player.scarfPoints[0].y = anchorY;
@@ -1912,13 +2223,7 @@ function update(dt) {
         }
     }
 
-    player.trail.push({
-        x: player.x,
-        y: player.y,
-        w: player.width,
-        h: player.height,
-        alpha: 0.4
-    });
+    player.trail.push({ x: player.x, y: player.y, w: player.width, h: player.height, alpha: 0.4 });
     if (player.trail.length > 8) player.trail.shift();
     player.trail.forEach(t => {
         t.x -= speed * dt * 0.78;
@@ -1946,6 +2251,43 @@ function update(dt) {
             obs.spin = (obs.spin || 0) + dt * 11;
         }
 
+        // Zıplama rampası
+        if (obs.type === "jump_pad" && !obs.used) {
+            if (checkAABB(px, py, pw, ph, obs.x, obs.y - 4, obs.w, obs.h + 4)) {
+                obs.used = true;
+                player.vy = player.padJumpForce;
+                player.isGrounded = false;
+                player.jumpsLeft = 1;
+                sound.playPadBoost();
+                triggerHaptic([15, 25]);
+                showToast("RAMPADAN UÇUŞ!");
+                spawnBurst(obs.x + obs.w / 2, obs.y, "#00ff88", 16);
+                continue;
+            }
+        }
+
+        // Kayarak parçalanan neon bariyer
+        if (obs.type === "breakable_barrier" && !obs.broken) {
+            if (checkAABB(px, py, pw, ph, obs.x, obs.y, obs.w, obs.h)) {
+                if (player.isSliding) {
+                    obs.broken = true;
+                    addScore(60);
+                    advanceMission("m_barriers", 1);
+                    sound.playBreakBarrier();
+                    triggerHaptic(20);
+                    showToast("BARİYER KIRILDI +60");
+                    spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, "#00f3ff", 18);
+                    continue;
+                } else {
+                    absorbHitOrCrash(obs);
+                    if (currentState === STATE.GAMEOVER) return;
+                    continue;
+                }
+            }
+        }
+
+        if (obs.type === "jump_pad" || obs.type === "breakable_barrier") continue;
+
         let ox = obs.x + 5;
         let oy = obs.y + 4;
         let ow = obs.w - 10;
@@ -1964,33 +2306,64 @@ function update(dt) {
         }
 
         if (checkAABB(px, py, pw, ph, ox, oy, ow, oh)) {
-            handlePlayerCrash();
-            return;
-        }
-    }
-
-    for (let i = 0; i < orbs.length; i++) {
-        const orb = orbs[i];
-        orb.x -= speed * dt;
-        if (!orb.collected) {
-            const dist = Math.hypot(
-                (player.x + player.width / 2) - orb.x,
-                (player.y + player.height / 2) - orb.y
-            );
-            if (dist < orb.r + 24) {
-                orb.collected = true;
-                combo++;
-                score += 25 + Math.min(combo * 5, 50);
-                sound.playOrb(combo);
-                triggerHaptic(8);
-                spawnBurst(orb.x, orb.y, "#ffd700", 10);
-                document.getElementById("hud-score").textContent = score;
+            absorbHitOrCrash(obs);
+            if (currentState === STATE.GAMEOVER) return;
+        } else if (!obs.nearMissed && obs.x + obs.w < player.x) {
+            obs.nearMissed = true;
+            const vertGap = Math.abs((player.y + player.height) - obs.y);
+            if (vertGap < 26 && obs.type !== "laser") {
+                addScore(15);
+                showToast("KIL PAYI +15");
             }
         }
     }
 
-    score += Math.floor(speed * dt * 0.08);
-    document.getElementById("hud-score").textContent = score;
+    // Güçlendirme küreleri
+    for (let i = 0; i < powerupItems.length; i++) {
+        const item = powerupItems[i];
+        item.x -= speed * dt;
+        if (!item.collected) {
+            const dist = Math.hypot(
+                (player.x + player.width / 2) - item.x,
+                (player.y + player.height / 2) - item.y
+            );
+            if (dist < item.r + 26) {
+                item.collected = true;
+                activatePowerup(item.type);
+            }
+        }
+    }
+
+    // Altın küreler + Mıknatıs etkisi
+    const pCenterX = player.x + player.width / 2;
+    const pCenterY = player.y + player.height / 2;
+    for (let i = 0; i < orbs.length; i++) {
+        const orb = orbs[i];
+        orb.x -= speed * dt;
+        if (!orb.collected) {
+            if (powerups.magnetTimer > 0) {
+                const dx = pCenterX - orb.x;
+                const dy = pCenterY - orb.y;
+                const d = Math.hypot(dx, dy);
+                if (d < 260 && d > 1) {
+                    orb.x += (dx / d) * 520 * dt;
+                    orb.y += (dy / d) * 520 * dt;
+                }
+            }
+            const dist = Math.hypot(pCenterX - orb.x, pCenterY - orb.y);
+            if (dist < orb.r + 24) {
+                orb.collected = true;
+                combo++;
+                addScore(25 + Math.min(combo * 5, 50));
+                advanceMission("m_orbs", 1);
+                sound.playOrb(combo);
+                triggerHaptic(8);
+                spawnBurst(orb.x, orb.y, "#ffd700", 10);
+            }
+        }
+    }
+
+    addScore(speed * dt * 0.08);
 
     const progressRatio = Math.min(1, distanceTraveled / lvl.length);
     const pct = Math.floor(progressRatio * 100);
@@ -2014,42 +2387,42 @@ function updateParticles(dt) {
         p.vy += 420 * dt;
         p.life -= dt;
         p.alpha = Math.max(0, p.life * 2);
-        if (p.life <= 0) {
-            particles.splice(i, 1);
-        }
+        if (p.life <= 0) particles.splice(i, 1);
     }
 }
 
 function handlePlayerCrash() {
     currentState = STATE.GAMEOVER;
     player.slideHold = false;
+    updatePowerupHud();
     shakeTime = 0.35;
     shakeIntensity = 12;
     sound.playCrash();
     triggerHaptic([60, 40, 90]);
     spawnBurst(player.x + player.width / 2, player.y + player.height / 2, "#ff007f", 32);
-    spawnBurst(player.x + player.width / 2, player.y + player.height / 2, "#00f3ff", 20);
+
+    // Koşuda kazanılan puanın yarısını kasaya aktar
+    userProgress.wallet += Math.floor(score * 0.5);
+    saveProgress(userProgress);
+    updateWalletDisplays();
 
     const lvl = LEVELS[currentLevelIndex];
     const pct = Math.min(99, Math.floor((distanceTraveled / lvl.length) * 100));
-
     document.getElementById("fail-percent").textContent = `%${pct}`;
     document.getElementById("fail-score").textContent = score;
 
     if (failTimeout) clearTimeout(failTimeout);
     failTimeout = setTimeout(() => {
-        if (currentState === STATE.GAMEOVER) {
-            showOverlay("gameover-screen");
-        }
+        if (currentState === STATE.GAMEOVER) showOverlay("gameover-screen");
     }, 340);
 }
 
 function handleLevelComplete() {
     currentState = STATE.WIN;
     player.slideHold = false;
+    updatePowerupHud();
     sound.playWin();
     spawnBurst(player.x + 20, player.y + 20, "#00ff88", 40);
-    spawnBurst(player.x + 20, player.y + 20, "#ffd700", 30);
 
     const lvl = LEVELS[currentLevelIndex];
     const totalOrbs = orbs.length || 1;
@@ -2057,8 +2430,14 @@ function handleLevelComplete() {
     const orbRatio = collectedCount / totalOrbs;
 
     let starsEarned = 1;
-    if (orbRatio >= 0.75) starsEarned = 3;
-    else if (orbRatio >= 0.35) starsEarned = 2;
+    let completionBonus = 150;
+    if (orbRatio >= 0.75) { starsEarned = 3; completionBonus = 500; }
+    else if (orbRatio >= 0.35) { starsEarned = 2; completionBonus = 300; }
+
+    score += completionBonus;
+    userProgress.wallet += score;
+    userProgress.completedLevelsCount = (userProgress.completedLevelsCount || 0) + 1;
+    advanceMission("m_levels", 1);
 
     const prevStars = userProgress.stars[lvl.id] || 0;
     userProgress.stars[lvl.id] = Math.max(prevStars, starsEarned);
@@ -2066,6 +2445,7 @@ function handleLevelComplete() {
         userProgress.unlockedLevel = lvl.id + 1;
     }
     saveProgress(userProgress);
+    updateWalletDisplays();
 
     document.getElementById("win-level-num").textContent = `${lvl.id}/${TOTAL_LEVELS}`;
     document.getElementById("win-score").textContent = score;
@@ -2074,37 +2454,32 @@ function handleLevelComplete() {
     const nextBtn = document.getElementById("btn-next-level");
     if (lvl.id >= LEVELS.length) {
         document.getElementById("win-title").textContent = "100 BÖLÜM TAMAMLANDI!";
-        document.getElementById("win-desc").textContent = "100 bölümün tamamını geçerek Neon Şehri'nden kaçtın!";
+        document.getElementById("win-desc").textContent = "Tüm Neon Şehri parkurunu tamamladın!";
         nextBtn.textContent = "BAŞTAN OYNA";
     } else {
         document.getElementById("win-title").textContent = "BÖLÜM TAMAMLANDI!";
-        document.getElementById("win-desc").textContent = `${lvl.name} başarıyla geçildi!`;
+        document.getElementById("win-desc").textContent = `${lvl.name} geçildi! (+${completionBonus} bonus)`;
         nextBtn.textContent = `BÖLÜM ${lvl.id + 1}'E GEÇ`;
     }
 
-    if (lvl.id % 2 === 0) {
-        showLevelEndAd();
-    }
+    if (lvl.id % 2 === 0) showLevelEndAd();
 
     if (winTimeout) clearTimeout(winTimeout);
     winTimeout = setTimeout(() => {
-        if (currentState === STATE.WIN) {
-            showOverlay("win-screen");
-        }
+        if (currentState === STATE.WIN) showOverlay("win-screen");
     }, 360);
 }
 
+/* ============================================================================
+   8. ÇİZİM FONKSİYONLARI
+   ============================================================================ */
 function draw() {
     ctx.save();
-
     if (shakeTime > 0) {
-        const dx = (Math.random() - 0.5) * shakeIntensity;
-        const dy = (Math.random() - 0.5) * shakeIntensity;
-        ctx.translate(dx, dy);
+        ctx.translate((Math.random() - 0.5) * shakeIntensity, (Math.random() - 0.5) * shakeIntensity);
     }
 
     const lvl = LEVELS[currentLevelIndex];
-
     const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
     skyGrad.addColorStop(0, "#050312");
     skyGrad.addColorStop(0.55, "#120933");
@@ -2126,8 +2501,7 @@ function draw() {
 
     ctx.fillStyle = "#160a3a";
     for (let s = 0; s < 5; s++) {
-        const stripeY = sunY + sunR * 0.15 + s * (sunR * 0.16);
-        ctx.fillRect(sunX - sunR, stripeY, sunR * 2, 3 + s * 1.2);
+        ctx.fillRect(sunX - sunR, sunY + sunR * 0.15 + s * (sunR * 0.16), sunR * 2, 3 + s * 1.2);
     }
 
     drawSkyline(skylineFar, bgOffsetFar, 130, 0.35);
@@ -2135,9 +2509,7 @@ function draw() {
     drawNeonFloor(lvl.color);
 
     const portalX = player.x + (lvl.length - distanceTraveled);
-    if (portalX < width + 140) {
-        drawFinishPortal(portalX);
-    }
+    if (portalX < width + 140) drawFinishPortal(portalX);
 
     orbs.forEach(orb => {
         if (orb.collected || orb.x < -30 || orb.x > width + 30) return;
@@ -2148,22 +2520,38 @@ function draw() {
         ctx.beginPath();
         ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
+    });
 
-        ctx.fillStyle = "#ffffff";
+    powerupItems.forEach(item => {
+        if (item.collected || item.x < -40 || item.x > width + 40) return;
+        const col = item.type === "shield" ? "#00f3ff" : item.type === "magnet" ? "#b537f2" : "#ffd700";
+        const tag = item.type === "shield" ? "K" : item.type === "magnet" ? "M" : "2X";
+        ctx.save();
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = col;
+        ctx.fillStyle = "rgba(10, 8, 28, 0.9)";
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(orb.x - 2.5, orb.y - 2.5, orb.r * 0.35, 0, Math.PI * 2);
+        ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = col;
+        ctx.font = "bold 11px Orbitron, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(tag, item.x, item.y + 0.5);
         ctx.restore();
     });
 
     obstacles.forEach(obs => {
-        if (obs.x + obs.w < -40 || obs.x > width + 40) return;
+        if (obs.broken || obs.x + obs.w < -40 || obs.x > width + 40) return;
         drawObstacle(obs);
     });
 
-    if (currentState !== STATE.GAMEOVER) {
-        drawPlayer();
-    }
+    if (currentState !== STATE.GAMEOVER) drawPlayer();
 
     particles.forEach(p => {
         ctx.save();
@@ -2186,11 +2574,9 @@ function drawSkyline(buildings, offset, spacing, opacity) {
         let bx = (b.x - offset) % totalW;
         if (bx < -b.w) bx += totalW;
         if (bx > width) return;
-
         const by = groundY - b.h;
         ctx.fillStyle = "#09061d";
         ctx.fillRect(bx, by, b.w, b.h);
-
         ctx.strokeStyle = b.neon;
         ctx.lineWidth = 1.2;
         ctx.strokeRect(bx, by, b.w, b.h);
@@ -2219,9 +2605,8 @@ function drawNeonFloor(accentColor) {
     ctx.lineWidth = 1.2;
     ctx.shadowBlur = 0;
 
-    const rows = 4;
-    for (let r = 1; r <= rows; r++) {
-        const y = groundY + Math.pow(r / rows, 1.45) * (height - groundY);
+    for (let r = 1; r <= 4; r++) {
+        const y = groundY + Math.pow(r / 4, 1.45) * (height - groundY);
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(width, y);
@@ -2242,7 +2627,35 @@ function drawObstacle(obs) {
     ctx.shadowBlur = 14;
     ctx.shadowColor = obs.color;
 
-    if (obs.type === "spike") {
+    if (obs.type === "jump_pad") {
+        ctx.fillStyle = "rgba(0, 255, 136, 0.28)";
+        ctx.strokeStyle = "#00ff88";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(obs.x, obs.y, obs.w, obs.h, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(obs.x + 12, obs.y + 11);
+        ctx.lineTo(obs.x + obs.w / 2, obs.y + 4);
+        ctx.lineTo(obs.x + obs.w - 12, obs.y + 11);
+        ctx.stroke();
+    } else if (obs.type === "breakable_barrier") {
+        ctx.fillStyle = "rgba(0, 243, 255, 0.25)";
+        ctx.strokeStyle = "#00f3ff";
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+        ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
+
+        ctx.strokeStyle = "#ffd700";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(obs.x + 4, obs.y + 5);
+        ctx.lineTo(obs.x + obs.w - 4, obs.y + obs.h - 5);
+        ctx.stroke();
+    } else if (obs.type === "spike") {
         ctx.fillStyle = "rgba(255, 0, 127, 0.3)";
         ctx.strokeStyle = obs.color;
         ctx.lineWidth = 2.5;
@@ -2259,13 +2672,6 @@ function drawObstacle(obs) {
         ctx.lineWidth = 2.5;
         ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
         ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
-
-        ctx.beginPath();
-        ctx.moveTo(obs.x + 6, obs.y + 6);
-        ctx.lineTo(obs.x + obs.w - 6, obs.y + obs.h - 6);
-        ctx.moveTo(obs.x + obs.w - 6, obs.y + 6);
-        ctx.lineTo(obs.x + 6, obs.y + obs.h - 6);
-        ctx.stroke();
     } else if (obs.type === "laser") {
         ctx.fillStyle = "#1c0b36";
         ctx.strokeStyle = "#b537f2";
@@ -2278,11 +2684,10 @@ function drawObstacle(obs) {
         beamGrad.addColorStop(1, "rgba(255, 0, 127, 0.15)");
         ctx.fillStyle = beamGrad;
         ctx.fillRect(obs.x + 4, obs.y + 16, obs.w - 8, obs.h - 16);
-
         ctx.strokeStyle = "#ff007f";
         ctx.lineWidth = 3;
         ctx.strokeRect(obs.x + 4, obs.y + 16, obs.w - 8, obs.h - 16);
-    } else if (obs.type === "drone") {
+    } else if (obs.type === "drone" || obs.type === "wave_drone") {
         ctx.fillStyle = "rgba(0, 255, 136, 0.24)";
         ctx.strokeStyle = obs.color;
         ctx.lineWidth = 2.5;
@@ -2290,18 +2695,11 @@ function drawObstacle(obs) {
         ctx.roundRect(obs.x, obs.y, obs.w, obs.h, 10);
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = "#ff007f";
-        ctx.beginPath();
-        ctx.arc(obs.x + 14, obs.y + obs.h / 2, 5, 0, Math.PI * 2);
-        ctx.fill();
     } else if (obs.type === "saw") {
         const cx = obs.x + obs.w / 2;
         const cy = obs.y + obs.h / 2;
         const outerR = obs.w / 2;
         const innerR = outerR * 0.62;
-        const teeth = 8;
-
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(obs.spin || 0);
@@ -2309,24 +2707,17 @@ function drawObstacle(obs) {
         ctx.strokeStyle = obs.color;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        for (let t = 0; t < teeth * 2; t++) {
+        for (let t = 0; t < 16; t++) {
             const r = t % 2 === 0 ? outerR : innerR;
-            const a = (t * Math.PI) / teeth;
-            const sx = Math.cos(a) * r;
-            const sy = Math.sin(a) * r;
-            if (t === 0) ctx.moveTo(sx, sy);
-            else ctx.lineTo(sx, sy);
+            const a = (t * Math.PI) / 8;
+            if (t === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
         }
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = "#ffd700";
-        ctx.beginPath();
-        ctx.arc(0, 0, 5, 0, Math.PI * 2);
-        ctx.fill();
         ctx.restore();
-    } else if (obs.type === "pulse_gate") {
+    } else {
         ctx.fillStyle = "rgba(181, 55, 242, 0.28)";
         ctx.strokeStyle = obs.color;
         ctx.lineWidth = 2.5;
@@ -2334,43 +2725,7 @@ function drawObstacle(obs) {
         ctx.roundRect(obs.x, obs.y, obs.w, obs.h, 8);
         ctx.fill();
         ctx.stroke();
-
-        ctx.strokeStyle = "#00f3ff";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(obs.x + obs.w / 2, obs.y + 6);
-        ctx.lineTo(obs.x + obs.w / 2, obs.y + obs.h - 6);
-        ctx.stroke();
-    } else if (obs.type === "step_pillar") {
-        ctx.fillStyle = "rgba(0, 243, 255, 0.22)";
-        ctx.strokeStyle = obs.color;
-        ctx.lineWidth = 2.5;
-        ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
-        ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
-
-        ctx.fillStyle = "#ff007f";
-        ctx.fillRect(obs.x + 5, obs.y + 6, obs.w - 10, 6);
-    } else if (obs.type === "wave_drone") {
-        ctx.fillStyle = "rgba(255, 215, 0, 0.24)";
-        ctx.strokeStyle = obs.color;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(obs.x + 8, obs.y);
-        ctx.lineTo(obs.x + obs.w - 8, obs.y);
-        ctx.lineTo(obs.x + obs.w, obs.y + obs.h / 2);
-        ctx.lineTo(obs.x + obs.w - 8, obs.y + obs.h);
-        ctx.lineTo(obs.x + 8, obs.y + obs.h);
-        ctx.lineTo(obs.x, obs.y + obs.h / 2);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#ff007f";
-        ctx.beginPath();
-        ctx.arc(obs.x + obs.w * 0.35, obs.y + obs.h / 2, 5, 0, Math.PI * 2);
-        ctx.fill();
     }
-
     ctx.restore();
 }
 
@@ -2378,19 +2733,16 @@ function drawFinishPortal(portalX) {
     ctx.save();
     const portalH = 175;
     const portalY = groundY - portalH;
-
     const grad = ctx.createLinearGradient(portalX, portalY, portalX + 46, groundY);
     grad.addColorStop(0, "rgba(0, 255, 136, 0.85)");
     grad.addColorStop(0.5, "rgba(0, 243, 255, 0.5)");
     grad.addColorStop(1, "rgba(255, 0, 127, 0.85)");
-
     ctx.shadowBlur = 28;
     ctx.shadowColor = "#00ff88";
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.roundRect(portalX, portalY, 42, portalH, 20);
     ctx.fill();
-
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 3;
     ctx.stroke();
@@ -2398,8 +2750,9 @@ function drawFinishPortal(portalX) {
 }
 
 function drawPlayer() {
-    const primaryNeon = player.isSliding ? "#ff007f" : "#00f3ff";
-    const secondaryNeon = player.isSliding ? "#ffd700" : "#ff007f";
+    const costume = getActiveCostume();
+    const primaryNeon = player.isSliding ? costume.secondary : costume.primary;
+    const secondaryNeon = player.isSliding ? costume.accent : costume.secondary;
 
     player.trail.forEach((t, idx) => {
         if (idx % 2 !== 0) return;
@@ -2436,18 +2789,7 @@ function drawPlayer() {
     ctx.shadowColor = primaryNeon;
 
     if (player.isSliding) {
-        const px = player.x;
-        const py = player.y;
-        const pw = player.width;
-        const ph = player.height;
-
-        ctx.strokeStyle = "#ffd700";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(px + 2, py + ph - 1);
-        ctx.lineTo(px + pw - 2, py + ph - 1);
-        ctx.stroke();
-
+        const { x: px, y: py, width: pw, height: ph } = player;
         ctx.fillStyle = "#0b0724";
         ctx.strokeStyle = primaryNeon;
         ctx.lineWidth = 2.6;
@@ -2461,7 +2803,6 @@ function drawPlayer() {
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "#ffffff";
         ctx.beginPath();
         ctx.moveTo(px + pw - 19, py + 6);
         ctx.lineTo(px + pw - 5, py + 7);
@@ -2469,65 +2810,27 @@ function drawPlayer() {
         ctx.lineTo(px + pw - 21, py + 11);
         ctx.closePath();
         ctx.fill();
-
-        ctx.strokeStyle = secondaryNeon;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(px + 10, py + ph - 7);
-        ctx.lineTo(px + pw - 12, py + ph - 7);
-        ctx.stroke();
     } else {
         const cx = player.x + player.width * 0.52;
         const topY = player.y;
         const bottomY = player.y + player.height;
-
-        const lean = player.isGrounded ? 0.14 : (player.vy < 0 ? 0.08 : 0.22);
-        ctx.translate(cx, bottomY);
-        ctx.rotate(lean);
-        ctx.translate(-cx, -bottomY);
-
-        if (!player.isGrounded) {
-            const flameH = 10 + Math.random() * 9;
-            const flameGrad = ctx.createLinearGradient(cx, bottomY - 4, cx, bottomY + flameH);
-            flameGrad.addColorStop(0, "#ffffff");
-            flameGrad.addColorStop(0.4, "#00f3ff");
-            flameGrad.addColorStop(1, "rgba(255, 0, 127, 0)");
-            ctx.fillStyle = flameGrad;
-            ctx.beginPath();
-            ctx.moveTo(cx - 8, bottomY - 4);
-            ctx.lineTo(cx, bottomY + flameH);
-            ctx.lineTo(cx + 8, bottomY - 4);
-            ctx.closePath();
-            ctx.fill();
-        }
-
         const swing = player.isGrounded ? Math.sin(player.runCycle) : 0.65;
         const hipX = cx - 1;
         const hipY = topY + 34;
 
-        ctx.strokeStyle = "#0088aa";
+        ctx.strokeStyle = primaryNeon;
         ctx.lineWidth = 5;
         ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(hipX, hipY);
-        const backKneeX = hipX - Math.sin(swing) * 9;
-        const backKneeY = hipY + 9;
-        const backFootX = backKneeX - Math.cos(swing) * 6;
-        const backFootY = bottomY - 2;
-        ctx.lineTo(backKneeX, backKneeY);
-        ctx.lineTo(backFootX, backFootY);
+        ctx.lineTo(hipX - Math.sin(swing) * 9, hipY + 9);
+        ctx.lineTo(hipX - Math.sin(swing) * 9 - Math.cos(swing) * 6, bottomY - 2);
         ctx.stroke();
 
-        ctx.strokeStyle = primaryNeon;
-        ctx.lineWidth = 5.5;
         ctx.beginPath();
         ctx.moveTo(hipX, hipY);
-        const frontKneeX = hipX + Math.sin(swing) * 11;
-        const frontKneeY = hipY + 9;
-        const frontFootX = frontKneeX + Math.cos(swing) * 5;
-        const frontFootY = player.isGrounded ? bottomY - 2 : bottomY - 6;
-        ctx.lineTo(frontKneeX, frontKneeY);
-        ctx.lineTo(frontFootX, frontFootY);
+        ctx.lineTo(hipX + Math.sin(swing) * 11, hipY + 9);
+        ctx.lineTo(hipX + Math.sin(swing) * 11 + Math.cos(swing) * 5, bottomY - 2);
         ctx.stroke();
 
         ctx.fillStyle = "#0b0724";
@@ -2542,34 +2845,12 @@ function drawPlayer() {
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = secondaryNeon;
-        ctx.beginPath();
-        ctx.arc(cx + 3, topY + 24, 2.6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = primaryNeon;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(cx, topY + 19);
-        const elbowX = cx - Math.sin(swing) * 8;
-        const elbowY = topY + 26;
-        const handX = elbowX + 8;
-        const handY = elbowY - 3;
-        ctx.lineTo(elbowX, elbowY);
-        ctx.lineTo(handX, handY);
-        ctx.stroke();
-
-        ctx.fillStyle = "#0b0724";
-        ctx.strokeStyle = primaryNeon;
-        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(cx + 1, topY + 9, 9.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "#00f3ff";
-        ctx.shadowBlur = 12;
         ctx.beginPath();
         ctx.moveTo(cx - 1, topY + 6);
         ctx.lineTo(cx + 11, topY + 7);
@@ -2579,12 +2860,26 @@ function drawPlayer() {
         ctx.fill();
     }
 
+    // Aktif plazma kalkanı halkası
+    if (powerups.shields > 0) {
+        ctx.strokeStyle = "#00f3ff";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(player.x + player.width / 2, player.y + player.height / 2, 34, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
     ctx.restore();
 }
 
+/* ============================================================================
+   9. EKRANLAR, MAĞAZA, GÖREVLER & DİNLEYİCİLER
+   ============================================================================ */
 const overlays = [
     "menu-screen",
     "levels-screen",
+    "shop-screen",
+    "missions-screen",
     "pause-screen",
     "gameover-screen",
     "win-screen"
@@ -2598,6 +2893,8 @@ function showOverlay(id) {
     });
     document.getElementById("hud").classList.add("hidden");
     document.getElementById("mobile-controls").classList.add("hidden");
+    document.getElementById("powerup-hud").classList.add("hidden");
+    updateWalletDisplays();
     showMenuAds();
 }
 
@@ -2605,6 +2902,7 @@ function hideAllOverlays() {
     overlays.forEach(ov => document.getElementById(ov).classList.add("hidden"));
     document.getElementById("hud").classList.remove("hidden");
     document.getElementById("mobile-controls").classList.remove("hidden");
+    updatePowerupHud();
     hideMenuAdsForGame();
 }
 
@@ -2643,7 +2941,6 @@ function renderLevelsGrid() {
     document.getElementById("btn-next-page").disabled = currentLevelPage >= totalPages - 1;
 
     grid.innerHTML = "";
-
     for (let idx = startIdx; idx < endIdx; idx++) {
         const lvl = LEVELS[idx];
         const unlocked = lvl.id <= userProgress.unlockedLevel;
@@ -2659,19 +2956,115 @@ function renderLevelsGrid() {
             <div class="level-card-name">${lvl.name}</div>
             <div class="stars-row">${unlocked ? ("⭐".repeat(stars) + "☆".repeat(3 - stars)) : "KİLİTLİ"}</div>
         `;
-
-        if (unlocked) {
-            card.addEventListener("click", () => startLevel(idx));
-        }
+        if (unlocked) card.addEventListener("click", () => startLevel(idx));
         grid.appendChild(card);
     }
+}
+
+function renderShop() {
+    updateWalletDisplays();
+    const list = document.getElementById("shop-list");
+    list.innerHTML = "";
+
+    COSTUMES.forEach(c => {
+        const owned = userProgress.ownedCostumes.includes(c.id);
+        const equipped = userProgress.equippedCostume === c.id;
+        const canAfford = userProgress.wallet >= c.price;
+
+        const card = document.createElement("div");
+        card.className = "shop-card";
+        card.innerHTML = `
+            <div class="shop-info">
+                <strong>${c.name}</strong>
+                <span>${c.desc}</span>
+                <div class="swatch-row">
+                    <span class="swatch-dot" style="background:${c.primary}"></span>
+                    <span class="swatch-dot" style="background:${c.secondary}"></span>
+                    <span class="swatch-dot" style="background:${c.accent}"></span>
+                </div>
+            </div>
+        `;
+
+        const btn = document.createElement("button");
+        if (equipped) {
+            btn.className = "action-pill-btn btn-equipped";
+            btn.textContent = "SEÇİLİ";
+        } else if (owned) {
+            btn.className = "action-pill-btn btn-equip";
+            btn.textContent = "KUŞAN";
+            btn.addEventListener("click", () => {
+                userProgress.equippedCostume = c.id;
+                saveProgress(userProgress);
+                renderShop();
+            });
+        } else {
+            btn.className = "action-pill-btn btn-buy";
+            btn.textContent = `${c.price} PUAN`;
+            btn.disabled = !canAfford;
+            btn.addEventListener("click", () => {
+                if (userProgress.wallet < c.price) return;
+                userProgress.wallet -= c.price;
+                userProgress.ownedCostumes.push(c.id);
+                userProgress.equippedCostume = c.id;
+                saveProgress(userProgress);
+                sound.playPowerUp();
+                renderShop();
+            });
+        }
+        card.appendChild(btn);
+        list.appendChild(card);
+    });
+}
+
+function renderMissions() {
+    updateWalletDisplays();
+    const list = document.getElementById("mission-list");
+    list.innerHTML = "";
+
+    userProgress.missions.forEach(m => {
+        const pct = Math.min(100, Math.round((m.progress / m.target) * 100));
+        const completed = m.progress >= m.target;
+
+        const card = document.createElement("div");
+        card.className = "mission-card";
+        card.innerHTML = `
+            <div class="mission-info" style="flex:1;">
+                <strong>${m.title} (+${m.reward} PUAN)</strong>
+                <span>${m.desc} (${m.progress}/${m.target})</span>
+                <div class="mission-progress-bar">
+                    <div class="mission-progress-fill" style="width:${pct}%"></div>
+                </div>
+            </div>
+        `;
+
+        const btn = document.createElement("button");
+        if (m.claimed) {
+            btn.className = "action-pill-btn btn-equipped";
+            btn.textContent = "ALINDI";
+        } else if (completed) {
+            btn.className = "action-pill-btn btn-buy";
+            btn.textContent = "ÖDÜLÜ AL";
+            btn.addEventListener("click", () => {
+                m.claimed = true;
+                userProgress.wallet += m.reward;
+                saveProgress(userProgress);
+                sound.playWin();
+                renderMissions();
+            });
+        } else {
+            btn.className = "action-pill-btn btn-buy";
+            btn.textContent = `${pct}%`;
+            btn.disabled = true;
+        }
+        card.appendChild(btn);
+        list.appendChild(card);
+    });
 }
 
 document.getElementById("btn-prev-page").addEventListener("click", () => {
     currentLevelPage = Math.max(0, currentLevelPage - 1);
     renderLevelsGrid();
 });
-
 document.getElementById("btn-next-page").addEventListener("click", () => {
     const maxPage = Math.ceil(TOTAL_LEVELS / LEVELS_PER_PAGE) - 1;
     currentLevelPage = Math.min(maxPage, currentLevelPage + 1);
@@ -2682,17 +3075,47 @@ document.getElementById("btn-play").addEventListener("click", () => {
     const targetIdx = Math.min(userProgress.unlockedLevel - 1, LEVELS.length - 1);
     startLevel(targetIdx);
 });
-
 document.getElementById("btn-levels").addEventListener("click", () => {
     sound.init();
     currentLevelPage = Math.floor(Math.max(0, userProgress.unlockedLevel - 1) / LEVELS_PER_PAGE);
     renderLevelsGrid();
     showOverlay("levels-screen");
 });
+document.getElementById("btn-shop").addEventListener("click", () => {
+    sound.init();
+    renderShop();
+    showOverlay("shop-screen");
+});
+document.getElementById("btn-missions").addEventListener("click", () => {
+    sound.init();
+    renderMissions();
+    showOverlay("missions-screen");
+});
 
 document.getElementById("btn-back-menu").addEventListener("click", () => {
     currentState = STATE.MENU;
     showOverlay("menu-screen");
+});
+document.getElementById("btn-shop-back").addEventListener("click", () => {
+    currentState = STATE.MENU;
+    showOverlay("menu-screen");
+});
+document.getElementById("btn-missions-back").addEventListener("click", () => {
+    currentState = STATE.MENU;
+    showOverlay("menu-screen");
+});
+
+document.getElementById("btn-reward-unlock").addEventListener("click", () => {
+    sound.init();
+    requestRewardForAction("unlock_next_level");
+});
+document.getElementById("btn-mission-ad-bonus").addEventListener("click", () => {
+    sound.init();
+    requestRewardForAction("bonus_points");
+});
+document.getElementById("btn-fail-reward").addEventListener("click", () => {
+    sound.init();
+    requestRewardForAction("bonus_points");
 });
 
 document.getElementById("btn-pause").addEventListener("click", pauseGame);
@@ -2711,17 +3134,18 @@ document.getElementById("btn-fail-levels").addEventListener("click", () => {
 });
 
 document.getElementById("btn-next-level").addEventListener("click", () => {
-    if (currentLevelIndex + 1 < LEVELS.length) {
-        startLevel(currentLevelIndex + 1);
-    } else {
-        startLevel(0);
-    }
+    if (currentLevelIndex + 1 < LEVELS.length) startLevel(currentLevelIndex + 1);
+    else startLevel(0);
 });
-
 document.getElementById("btn-win-levels").addEventListener("click", () => {
     currentLevelPage = Math.floor(currentLevelIndex / LEVELS_PER_PAGE);
     renderLevelsGrid();
     showOverlay("levels-screen");
+});
+
+document.getElementById("btn-music").addEventListener("click", () => {
+    const enabled = sound.toggleMusic();
+    document.getElementById("btn-music").style.opacity = enabled ? "1" : "0.45";
 });
 
 document.getElementById("btn-sound").addEventListener("click", () => {
@@ -2735,18 +3159,15 @@ let lastTime = performance.now();
 function gameLoop(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
-
     update(dt);
     draw();
-
     requestAnimationFrame(gameLoop);
 }
 
 window.onload = () => {
     lastTime = performance.now();
-    if (currentState === STATE.MENU) {
-        showMenuAds();
-    }
+    updateWalletDisplays();
+    if (currentState === STATE.MENU) showMenuAds();
     requestAnimationFrame(gameLoop);
 };
 </script>
