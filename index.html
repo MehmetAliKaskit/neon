@@ -2783,6 +2783,21 @@ function triggerRewardAd() {
     window.AndroidAds.showRewarded();
   }
 }
+
+<script>
+  // 1. Sayfa / menü açılınca banner göster
+  if (window.AndroidAds) {
+    window.AndroidAds.showMenuBanner();
+  }
+
+  // 2. Test amaçlı: sayfa açıldıktan 3 saniye sonra geçiş reklamını dene
+  // (Gerçek kullanımda bunu bölüm bitince veya oyun sonu fonksiyonuna koyacaksın)
+  setTimeout(function () {
+    if (window.AndroidAds) {
+      window.AndroidAds.showInterstitial();
+    }
+  }, 3000);
+</script>
     
 </script>
 </body>
