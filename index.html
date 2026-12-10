@@ -803,6 +803,44 @@
 </div>
 
 <script>
+  // Ödüllü reklam tamamlandığında çalışacak fonksiyon (bölüm açma, bonus vb.)
+  window.onRewardEarned = function () {
+    // Örneğin kilitli bölümü açan veya bonus veren kendi fonksiyonunu buraya çağır
+    if (typeof unlockNextLevelForAd === "function") {
+      unlockNextLevelForAd();
+    }
+  };
+
+  // Menü ekranı açıldığında çağıracağın yer (örnek)
+  function onMenuOpened() {
+    if (window.AndroidAds) {
+      window.AndroidAds.showMenuBanner();
+    }
+  }
+
+  // Bölüm / oyun başladığında çağıracağın yer (örnek)
+  function onGameplayStarted() {
+    if (window.AndroidAds) {
+      window.AndroidAds.hideMenuBanner();
+    }
+  }
+
+  // Bölüm bittiğinde veya level tamamlandığında çağıracağın yer (örnek)
+  function onLevelFinished() {
+    if (window.AndroidAds) {
+      window.AndroidAds.showInterstitial();
+    }
+  }
+
+  // Ödüllü reklam butonuna basıldığında çağıracağın yer (örnek)
+  function onRewardButtonClicked() {
+    if (window.AndroidAds) {
+      window.AndroidAds.showRewarded();
+    }
+  }
+</script>    
+    
+<script>
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
 
