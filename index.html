@@ -337,7 +337,7 @@
 
         .panel {
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             background: linear-gradient(165deg, rgba(20, 14, 48, 0.95), rgba(10, 8, 26, 0.97));
             border: 2px solid rgba(0, 243, 255, 0.45);
             border-radius: 24px;
@@ -551,11 +551,21 @@
             font-size: 13px;
         }
 
+        .shop-section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            color: var(--neon-gold);
+            text-align: left;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
         .shop-list, .mission-list {
             display: flex;
             flex-direction: column;
-            gap: 9px;
-            margin: 12px 0;
+            gap: 8px;
+            margin: 6px 0 12px;
             text-align: left;
         }
 
@@ -563,7 +573,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1.5px solid rgba(0, 243, 255, 0.3);
             border-radius: 14px;
-            padding: 11px 12px;
+            padding: 10px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -887,14 +897,14 @@
             <div class="subtitle">SİBER KAÇIŞ PARKURU</div>
             <h1 class="game-title">NEON KAÇIŞ</h1>
             <p style="color:#a7b2e6; margin-bottom:14px; font-size:14px;">
-                Rampalardan uç, bariyerleri kayarak parçala, kalkan ve mıknatıs topla!
+                Takım formanı seç, tribünü coştur, rampalardan uç ve engelleri aş!
             </p>
 
             <button id="btn-play" class="btn-primary">OYNA</button>
 
             <div class="menu-grid-2">
                 <button id="btn-levels" class="btn-secondary" style="margin-bottom:0;">BÖLÜMLER (100)</button>
-                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">KOSTÜM ATÖLYESİ</button>
+                <button id="btn-shop" class="btn-secondary" style="margin-bottom:0;">FORMA &amp; TRİBÜN</button>
             </div>
             <button id="btn-missions" class="btn-secondary">GÖREVLER &amp; ÖDÜLLER</button>
 
@@ -929,17 +939,22 @@
         </div>
     </div>
 
-    <!-- KOSTÜM MAĞAZASI -->
+    <!-- FORMA & TRİBÜN MAĞAZASI -->
     <div id="shop-screen" class="overlay hidden">
         <div class="panel">
             <div class="top-wallet-bar">
                 <span>KASA PUANI:</span>
                 <strong id="shop-wallet">0</strong>
             </div>
-            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:4px;">KOSTÜM ATÖLYESİ</h2>
-            <p style="color:#9ba6d6; font-size:13px;">Toplanan puanlarla yeni kostüm ve neon renk teması seç</p>
+            <h2 style="font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:22px; margin-bottom:2px;">FORMA &amp; TRİBÜN ATÖLYESİ</h2>
+            <p style="color:#9ba6d6; font-size:12px;">Seçtiğin takım forması oyun zeminini ve tribün ışıklarını şekillendirir</p>
 
+            <div class="shop-section-title">TAKIM FORMALARI</div>
             <div id="shop-list" class="shop-list"></div>
+
+            <div class="shop-section-title">TARAFTAR PAKETLERİ (YÜKSEK PUAN)</div>
+            <div id="fan-pack-list" class="shop-list"></div>
+
             <button id="btn-shop-back" class="btn-secondary" style="margin-bottom:0;">ANA MENÜ</button>
         </div>
     </div>
@@ -1086,70 +1101,115 @@ window.onRewardEarned = function () {
 };
 
 /* ============================================================================
-   2. TEMEL SABİTLER, KOSTÜMLER & GÖREVLER
+   2. TAKIM FORMALARI, YÜKSEK PUANLI TARAFTAR PAKETLERİ & GÖREVLER
    ============================================================================ */
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
-const STORAGE_KEY = "neon_kacis_save_v3";
+const STORAGE_KEY = "neon_kacis_save_v4";
 
 const COSTUMES = [
     {
-        id: "classic_cyber",
-        name: "Klasik Siber",
+        id: "cyber_united",
+        name: "Siber United (#07)",
         price: 0,
         primary: "#00f3ff",
         secondary: "#ff007f",
         accent: "#ffd700",
-        desc: "Dengeli siber koşucu neon tonları"
+        desc: "Camgöbeği & pembe takım forması, siber zemin teması"
     },
     {
-        id: "crimson_ronin",
-        name: "Kızıl Ronin",
-        price: 900,
+        id: "crimson_city",
+        name: "Kızıl Şehir (#10)",
+        price: 1100,
         primary: "#ff3b6b",
         secondary: "#ffd700",
         accent: "#00f3ff",
-        desc: "Alevli kızıl zırh ve altın kıvılcım izi"
+        desc: "Kızıl & altın forma çizgileri, ateşli neon zemin"
     },
     {
-        id: "plasma_phantom",
-        name: "Plazma Hayaleti",
-        price: 2000,
+        id: "plasma_athletic",
+        name: "Plazma Athletic (#23)",
+        price: 2200,
         primary: "#c85cff",
         secondary: "#00f3ff",
         accent: "#ff007f",
-        desc: "Mor plazma enerji hattı ve siber gölge"
+        desc: "Mor & camgöbeği forma, plazma tribün uyumu"
     },
     {
-        id: "golden_prototype",
-        name: "Altın Prototip",
-        price: 3800,
+        id: "gold_dynamo",
+        name: "Altın Dynamo (#99)",
+        price: 4000,
         primary: "#ffd700",
         secondary: "#00ff88",
         accent: "#ff007f",
-        desc: "Üst seviye altın zırh ve zümrüt parlama"
+        desc: "Altın & zümrüt şampiyon forması, prestij teması"
+    }
+];
+
+const FAN_PACKS = [
+    {
+        id: "fan_basic",
+        name: "Neon Tribün",
+        price: 0,
+        crowdCount: 16,
+        bounceSpeed: 5.5,
+        bounceAmp: 5,
+        glowColor: null,
+        desc: "Temel 2D taraftar siluetleri, takım rengiyle parlar"
+    },
+    {
+        id: "fan_flame",
+        name: "Tribün Ateşi",
+        price: 2500,
+        crowdCount: 22,
+        bounceSpeed: 8.2,
+        bounceAmp: 9,
+        glowColor: "#ff3b6b",
+        desc: "Daha coşkulu zıplayan taraftarlar ve sıcak ışıklar"
+    },
+    {
+        id: "fan_ultras",
+        name: "Siber Ultras",
+        price: 4500,
+        crowdCount: 28,
+        bounceSpeed: 11.0,
+        bounceAmp: 12,
+        glowColor: "#00f3ff",
+        desc: "Kalabalık tribün, yüksek tempo zıplama ve neon tezahürat"
+    },
+    {
+        id: "fan_champions",
+        name: "Şampiyon Tribünü",
+        price: 7500,
+        crowdCount: 34,
+        bounceSpeed: 13.0,
+        bounceAmp: 15,
+        glowColor: "#ffd700",
+        desc: "En yüksek seviye taraftar paketi, altın & takım ışıltısı"
     }
 ];
 
 function createInitialMissions() {
     return [
-        { id: "m_orbs", title: "Küre Avcısı", desc: "Toplam 35 altın küre topla", target: 35, progress: 0, reward: 250, claimed: false },
-        { id: "m_barriers", title: "Bariyer Parçalayıcı", desc: "Kayarak 6 neon bariyer kır", target: 6, progress: 0, reward: 400, claimed: false },
-        { id: "m_levels", title: "Parkur Fatih'i", desc: "Toplam 3 bölüm tamamla", target: 3, progress: 0, reward: 600, claimed: false }
+        { id: "m_orbs", title: "Küre Avcısı", desc: "Toplam 35 altın küre topla", target: 35, progress: 0, reward: 300, claimed: false },
+        { id: "m_barriers", title: "Bariyer Parçalayıcı", desc: "Kayarak 6 neon bariyer kır", target: 6, progress: 0, reward: 500, claimed: false },
+        { id: "m_levels", title: "Parkur Fatih'i", desc: "Toplam 3 bölüm tamamla", target: 3, progress: 0, reward: 750, claimed: false }
     ];
 }
 
 function loadProgress() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v2");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neon_kacis_save_v3");
         if (raw) {
             const p = JSON.parse(raw);
             return {
                 unlockedLevel: Math.max(1, Math.min(TOTAL_LEVELS, p.unlockedLevel || 1)),
                 stars: p.stars || {},
                 wallet: Math.max(0, p.wallet || 0),
-                ownedCostumes: Array.isArray(p.ownedCostumes) && p.ownedCostumes.length ? p.ownedCostumes : ["classic_cyber"],
-                equippedCostume: p.equippedCostume || "classic_cyber",
+                ownedCostumes: Array.isArray(p.ownedCostumes) && p.ownedCostumes.length ? p.ownedCostumes : ["cyber_united"],
+                equippedCostume: COSTUMES.some(c => c.id === p.equippedCostume) ? p.equippedCostume : "cyber_united",
+                ownedFanPacks: Array.isArray(p.ownedFanPacks) && p.ownedFanPacks.length ? p.ownedFanPacks : ["fan_basic"],
+                equippedFanPack: FAN_PACKS.some(f => f.id === p.equippedFanPack) ? p.equippedFanPack : "fan_basic",
                 completedLevelsCount: p.completedLevelsCount || 0,
                 missions: Array.isArray(p.missions) && p.missions.length === 3 ? p.missions : createInitialMissions()
             };
@@ -1159,8 +1219,10 @@ function loadProgress() {
         unlockedLevel: 1,
         stars: {},
         wallet: 0,
-        ownedCostumes: ["classic_cyber"],
-        equippedCostume: "classic_cyber",
+        ownedCostumes: ["cyber_united"],
+        equippedCostume: "cyber_united",
+        ownedFanPacks: ["fan_basic"],
+        equippedFanPack: "fan_basic",
         completedLevelsCount: 0,
         missions: createInitialMissions()
     };
@@ -1177,6 +1239,10 @@ let currentLevelPage = 0;
 
 function getActiveCostume() {
     return COSTUMES.find(c => c.id === userProgress.equippedCostume) || COSTUMES[0];
+}
+
+function getActiveFanPack() {
+    return FAN_PACKS.find(f => f.id === userProgress.equippedFanPack) || FAN_PACKS[0];
 }
 
 function updateWalletDisplays() {
@@ -1312,9 +1378,7 @@ class SoundEngine {
 
     toggleMusic() {
         this.musicEnabled = !this.musicEnabled;
-        if (this.musicEnabled) {
-            this.init();
-        }
+        if (this.musicEnabled) this.init();
         return this.musicEnabled;
     }
 
@@ -1500,8 +1564,8 @@ function buildLevelConfig(levelNumber) {
     const speed = Math.round(465 + (lvl - 1) * 9 + Math.pow(t, 1.1) * 420 + (sector - 1) * 28);
     const length = Math.round(3600 + (lvl - 1) * 75);
 
-    let hint = `SEKTÖR ${sector} — RAMPALAR, KIRILAN BARIYERLER VE GÜÇLENDİRMELER`;
-    if (lvl === 1) hint = "KAYARAK BARIYER KIR • RAMPADAN UÇ • GÜÇLENDİRME KAP";
+    let hint = `SEKTÖR ${sector} — FORMA, TRİBÜN VE YENİ TUZAKLAR`;
+    if (lvl === 1) hint = "KAYARAK BARIYER KIR • RAMPADAN UÇ • TRİBÜNÜ COŞTUR";
 
     return {
         id: lvl,
@@ -1544,12 +1608,12 @@ let shakeIntensity = 0;
 let gridOffset = 0;
 let bgOffsetFar = 0;
 let bgOffsetNear = 0;
+let fanPhase = 0;
 let bannerTimeout = null;
 let toastTimeout = null;
 let winTimeout = null;
 let failTimeout = null;
 
-// Aktif güçlendirme durumları
 const powerups = {
     shields: 0,
     magnetTimer: 0,
@@ -1881,7 +1945,6 @@ function buildLevel(levelIdx) {
             addAnchoredOrb(obsX + 22, droneLift + h + 52, 10);
         }
 
-        // Her 5 engelde bir güçlendirme küresi yerleştir
         if (idx > 0 && idx % 5 === 0) {
             const pType = POWERUP_TYPES[(idx + lvl) % POWERUP_TYPES.length];
             const offset = 58;
@@ -1958,7 +2021,6 @@ function startSlide(hold = false) {
 
     if (hold) player.slideHold = true;
 
-    // Havadayken basılırsa hızlı iniş (Fast-Fall)
     if (!player.isGrounded) {
         player.vy = Math.max(player.vy + 760, 760);
     }
@@ -2138,6 +2200,9 @@ function absorbHitOrCrash(obs) {
 }
 
 function update(dt) {
+    const fanPack = getActiveFanPack();
+    fanPhase += dt * fanPack.bounceSpeed;
+
     if (currentState !== STATE.PLAYING) {
         updateParticles(dt);
         return;
@@ -2150,7 +2215,6 @@ function update(dt) {
     if (player.invulnTimer > 0) {
         player.invulnTimer = Math.max(0, player.invulnTimer - dt);
     }
-
     if (powerups.magnetTimer > 0) {
         powerups.magnetTimer = Math.max(0, powerups.magnetTimer - dt);
     }
@@ -2251,7 +2315,6 @@ function update(dt) {
             obs.spin = (obs.spin || 0) + dt * 11;
         }
 
-        // Zıplama rampası
         if (obs.type === "jump_pad" && !obs.used) {
             if (checkAABB(px, py, pw, ph, obs.x, obs.y - 4, obs.w, obs.h + 4)) {
                 obs.used = true;
@@ -2266,7 +2329,6 @@ function update(dt) {
             }
         }
 
-        // Kayarak parçalanan neon bariyer
         if (obs.type === "breakable_barrier" && !obs.broken) {
             if (checkAABB(px, py, pw, ph, obs.x, obs.y, obs.w, obs.h)) {
                 if (player.isSliding) {
@@ -2276,7 +2338,7 @@ function update(dt) {
                     sound.playBreakBarrier();
                     triggerHaptic(20);
                     showToast("BARİYER KIRILDI +60");
-                    spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, "#00f3ff", 18);
+                    spawnBurst(obs.x + obs.w / 2, obs.y + obs.h / 2, costume.primary, 18);
                     continue;
                 } else {
                     absorbHitOrCrash(obs);
@@ -2318,7 +2380,6 @@ function update(dt) {
         }
     }
 
-    // Güçlendirme küreleri
     for (let i = 0; i < powerupItems.length; i++) {
         const item = powerupItems[i];
         item.x -= speed * dt;
@@ -2334,7 +2395,6 @@ function update(dt) {
         }
     }
 
-    // Altın küreler + Mıknatıs etkisi
     const pCenterX = player.x + player.width / 2;
     const pCenterY = player.y + player.height / 2;
     for (let i = 0; i < orbs.length; i++) {
@@ -2401,7 +2461,6 @@ function handlePlayerCrash() {
     triggerHaptic([60, 40, 90]);
     spawnBurst(player.x + player.width / 2, player.y + player.height / 2, "#ff007f", 32);
 
-    // Koşuda kazanılan puanın yarısını kasaya aktar
     userProgress.wallet += Math.floor(score * 0.5);
     saveProgress(userProgress);
     updateWalletDisplays();
@@ -2471,7 +2530,7 @@ function handleLevelComplete() {
 }
 
 /* ============================================================================
-   8. ÇİZİM FONKSİYONLARI
+   8. ÇİZİM FONKSİYONLARI (2D TRİBÜN + TAKIM FORMASI + OYUN İÇİ TEMA)
    ============================================================================ */
 function draw() {
     ctx.save();
@@ -2480,6 +2539,10 @@ function draw() {
     }
 
     const lvl = LEVELS[currentLevelIndex];
+    const costume = getActiveCostume();
+    const fanPack = getActiveFanPack();
+    const themeColor = costume.primary || lvl.color;
+
     const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
     skyGrad.addColorStop(0, "#050312");
     skyGrad.addColorStop(0.55, "#120933");
@@ -2491,8 +2554,8 @@ function draw() {
     const sunY = groundY * 0.42;
     const sunR = Math.min(width, height) * 0.14;
     const sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
-    sunGrad.addColorStop(0, "#ffd700");
-    sunGrad.addColorStop(0.5, "#ff007f");
+    sunGrad.addColorStop(0, costume.accent || "#ffd700");
+    sunGrad.addColorStop(0.5, costume.secondary || "#ff007f");
     sunGrad.addColorStop(1, "#7b1fa2");
     ctx.fillStyle = sunGrad;
     ctx.beginPath();
@@ -2504,9 +2567,13 @@ function draw() {
         ctx.fillRect(sunX - sunR, sunY + sunR * 0.15 + s * (sunR * 0.16), sunR * 2, 3 + s * 1.2);
     }
 
-    drawSkyline(skylineFar, bgOffsetFar, 130, 0.35);
-    drawSkyline(skylineNear, bgOffsetNear, 160, 0.75);
-    drawNeonFloor(lvl.color);
+    drawSkyline(skylineFar, bgOffsetFar, 130, 0.32);
+    drawSkyline(skylineNear, bgOffsetNear, 160, 0.55);
+
+    // 2D Taraftar Tribünü (Zeminin hemen üst arka hattında)
+    draw2DTribune(costume, fanPack);
+
+    drawNeonFloor(themeColor, costume.secondary);
 
     const portalX = player.x + (lvl.length - distanceTraveled);
     if (portalX < width + 140) drawFinishPortal(portalX);
@@ -2566,6 +2633,66 @@ function draw() {
     ctx.restore();
 }
 
+function draw2DTribune(costume, fanPack) {
+    const tribuneH = 44;
+    const tribuneY = groundY - tribuneH;
+    const accentGlow = fanPack.glowColor || costume.primary;
+    const secondGlow = costume.secondary;
+
+    ctx.save();
+    // Tribün basamak zemin bandı
+    ctx.fillStyle = "rgba(11, 7, 30, 0.72)";
+    ctx.fillRect(0, tribuneY, width, tribuneH);
+
+    ctx.strokeStyle = accentGlow;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, tribuneY);
+    ctx.lineTo(width, tribuneY);
+    ctx.stroke();
+
+    // Zıplayan 2D taraftar siluetleri
+    const count = fanPack.crowdCount;
+    const spacing = width / Math.max(1, count);
+    const hypeBoost = 1 + Math.min(combo, 12) * 0.05;
+
+    for (let i = 0; i < count; i++) {
+        const cx = i * spacing + spacing * 0.5;
+        const wave = Math.abs(Math.sin(fanPhase + i * 0.65));
+        const jumpOffset = wave * fanPack.bounceAmp * hypeBoost;
+        const fanBaseY = groundY - 4 - jumpOffset;
+        const isAlt = i % 2 === 0;
+
+        ctx.globalAlpha = 0.78;
+        ctx.fillStyle = isAlt ? costume.primary : secondGlow;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = isAlt ? costume.primary : secondGlow;
+
+        // Taraftar gövde (forma silueti)
+        ctx.beginPath();
+        ctx.roundRect(cx - 5, fanBaseY - 12, 10, 10, 3);
+        ctx.fill();
+
+        // Taraftar başı
+        ctx.beginPath();
+        ctx.arc(cx, fanBaseY - 16, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Coşku anında havaya kalkmış kol / neon çubuk
+        if (wave > 0.55) {
+            ctx.strokeStyle = fanPack.glowColor || costume.accent;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx + 5, fanBaseY - 10);
+            ctx.lineTo(cx + 10, fanBaseY - 21);
+            ctx.stroke();
+        }
+    }
+
+    ctx.restore();
+}
+
 function drawSkyline(buildings, offset, spacing, opacity) {
     const totalW = buildings.length * spacing;
     ctx.save();
@@ -2584,7 +2711,7 @@ function drawSkyline(buildings, offset, spacing, opacity) {
     ctx.restore();
 }
 
-function drawNeonFloor(accentColor) {
+function drawNeonFloor(accentColor, secondaryColor = "#ff007f") {
     const floorGrad = ctx.createLinearGradient(0, groundY, 0, height);
     floorGrad.addColorStop(0, "#12082e");
     floorGrad.addColorStop(1, "#05030d");
@@ -2601,7 +2728,8 @@ function drawNeonFloor(accentColor) {
     ctx.lineTo(width, groundY);
     ctx.stroke();
 
-    ctx.strokeStyle = "rgba(0, 243, 255, 0.22)";
+    ctx.strokeStyle = secondaryColor;
+    ctx.globalAlpha = 0.25;
     ctx.lineWidth = 1.2;
     ctx.shadowBlur = 0;
 
@@ -2790,7 +2918,7 @@ function drawPlayer() {
 
     if (player.isSliding) {
         const { x: px, y: py, width: pw, height: ph } = player;
-        ctx.fillStyle = "#0b0724";
+        ctx.fillStyle = costume.primary;
         ctx.strokeStyle = primaryNeon;
         ctx.lineWidth = 2.6;
         ctx.beginPath();
@@ -2833,9 +2961,10 @@ function drawPlayer() {
         ctx.lineTo(hipX + Math.sin(swing) * 11 + Math.cos(swing) * 5, bottomY - 2);
         ctx.stroke();
 
-        ctx.fillStyle = "#0b0724";
-        ctx.strokeStyle = primaryNeon;
-        ctx.lineWidth = 2.4;
+        // Takım forması gövdesi + şerit detayı
+        ctx.fillStyle = costume.primary;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(cx - 9, topY + 17);
         ctx.lineTo(cx + 10, topY + 17);
@@ -2845,6 +2974,17 @@ function drawPlayer() {
         ctx.fill();
         ctx.stroke();
 
+        // Forma orta çizgisi
+        ctx.strokeStyle = costume.secondary;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + 1, topY + 18);
+        ctx.lineTo(cx + 1, hipY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#0b0724";
+        ctx.strokeStyle = primaryNeon;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(cx + 1, topY + 9, 9.5, 0, Math.PI * 2);
         ctx.fill();
@@ -2860,7 +3000,6 @@ function drawPlayer() {
         ctx.fill();
     }
 
-    // Aktif plazma kalkanı halkası
     if (powerups.shields > 0) {
         ctx.strokeStyle = "#00f3ff";
         ctx.lineWidth = 2.5;
@@ -2873,7 +3012,7 @@ function drawPlayer() {
 }
 
 /* ============================================================================
-   9. EKRANLAR, MAĞAZA, GÖREVLER & DİNLEYİCİLER
+   9. EKRANLAR, MAĞAZA (FORMA + TARAFTAR PAKETİ), GÖREVLER & DİNLEYİCİLER
    ============================================================================ */
 const overlays = [
     "menu-screen",
@@ -2964,7 +3103,9 @@ function renderLevelsGrid() {
 function renderShop() {
     updateWalletDisplays();
     const list = document.getElementById("shop-list");
+    const fanList = document.getElementById("fan-pack-list");
     list.innerHTML = "";
+    fanList.innerHTML = "";
 
     COSTUMES.forEach(c => {
         const owned = userProgress.ownedCostumes.includes(c.id);
@@ -2991,7 +3132,7 @@ function renderShop() {
             btn.textContent = "SEÇİLİ";
         } else if (owned) {
             btn.className = "action-pill-btn btn-equip";
-            btn.textContent = "KUŞAN";
+            btn.textContent = "GİY";
             btn.addEventListener("click", () => {
                 userProgress.equippedCostume = c.id;
                 saveProgress(userProgress);
@@ -3013,6 +3154,50 @@ function renderShop() {
         }
         card.appendChild(btn);
         list.appendChild(card);
+    });
+
+    FAN_PACKS.forEach(f => {
+        const owned = userProgress.ownedFanPacks.includes(f.id);
+        const equipped = userProgress.equippedFanPack === f.id;
+        const canAfford = userProgress.wallet >= f.price;
+
+        const card = document.createElement("div");
+        card.className = "shop-card";
+        card.innerHTML = `
+            <div class="shop-info">
+                <strong>${f.name}</strong>
+                <span>${f.desc}</span>
+            </div>
+        `;
+
+        const btn = document.createElement("button");
+        if (equipped) {
+            btn.className = "action-pill-btn btn-equipped";
+            btn.textContent = "AKTİF";
+        } else if (owned) {
+            btn.className = "action-pill-btn btn-equip";
+            btn.textContent = "KULLAN";
+            btn.addEventListener("click", () => {
+                userProgress.equippedFanPack = f.id;
+                saveProgress(userProgress);
+                renderShop();
+            });
+        } else {
+            btn.className = "action-pill-btn btn-buy";
+            btn.textContent = `${f.price} PUAN`;
+            btn.disabled = !canAfford;
+            btn.addEventListener("click", () => {
+                if (userProgress.wallet < f.price) return;
+                userProgress.wallet -= f.price;
+                userProgress.ownedFanPacks.push(f.id);
+                userProgress.equippedFanPack = f.id;
+                saveProgress(userProgress);
+                sound.playWin();
+                renderShop();
+            });
+        }
+        card.appendChild(btn);
+        fanList.appendChild(card);
     });
 }
 
