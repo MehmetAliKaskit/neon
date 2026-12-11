@@ -1087,13 +1087,13 @@
 
 <script>
 /* ============================================================================
-   1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM GÜVENLİĞİ (TEST ADMOB BİRİMLERİYLE UYUMLU)
+1. ADMOB KÖPRÜSÜ & ÖDÜLLÜ REKLAM GÜVENLİĞİ (ANDROIDADS KÖPRÜSÜYLE UYUMLU)
    ============================================================================ */
-const ADMOB_TEST_UNITS = {
-    appId: "ca-app-pub-3940256099942544~3347511713",
-    banner: "ca-app-pub-3940256099942544/6300978111",
-    interstitial: "ca-app-pub-3940256099942544/1033173712",
-    rewarded: "ca-app-pub-3940256099942544/5224354917"
+const ADMOB_UNITS = {
+    appId: "ca-app-pub-3729542519119827~1765298680",
+    banner: "ca-app-pub-3729542519119827/2174868930",
+    interstitial: "ca-app-pub-3729542519119827/9861787267",
+    rewarded: "ca-app-pub-3729542519119827/4609460582"
 };
 
 let pendingRewardAction = null;
@@ -1105,7 +1105,13 @@ const REWARD_COOLDOWN_MS = 60000;
 const MAX_SESSION_REWARDS = 5;
 
 function getAndroidAdBridge() {
-    if (window.AndroidAds && typeof window.AndroidAds.showRewarded === "function") {
+    if (
+        typeof window.AndroidAds !== "undefined" &&
+        window.AndroidAds &&
+        typeof window.AndroidAds.isAndroid === "function" &&
+        window.AndroidAds.isAndroid() === true &&
+        typeof window.AndroidAds.showRewarded === "function"
+    ) {
         return window.AndroidAds;
     }
     return null;
@@ -1117,22 +1123,24 @@ function isNativeAdsAvailable() {
 
 function showMenuAds() {
     const bridge = getAndroidAdBridge();
-    if (bridge && typeof bridge.showMenuBanner === "function") {
-        bridge.showMenuBanner(ADMOB_TEST_UNITS.banner);
+    if (bridge && typeof bridge.showBanner === "function") {
+        bridge.showBanner();
     }
 }
 
 function hideMenuAdsForGame() {
     const bridge = getAndroidAdBridge();
-    if (bridge && typeof bridge.hideMenuBanner === "function") {
-        bridge.hideMenuBanner();
+    if (bridge && typeof bridge.hideBanner === "function") {
+        bridge.hideBanner();
     }
 }
 
 function showLevelEndAd() {
     const bridge = getAndroidAdBridge();
     if (bridge && typeof bridge.showInterstitial === "function") {
-        bridge.showInterstitial(ADMOB_TEST_UNITS.interstitial);
+        bridge.showInterstitial();
+    } else if (typeof window.onInterstitialClosed === "function") {
+        window.onInterstitialClosed();
     }
 }
 
@@ -1192,7 +1200,7 @@ function requestRewardForAction(actionType) {
     pendingRewardAction = actionType;
     rewardPendingActive = true;
     rewardWasEarnedInSession = false;
-    bridge.showRewarded(ADMOB_TEST_UNITS.rewarded);
+    bridge.showRewarded();
 }
 
 function unlockNextLevelForAd() {
@@ -1220,7 +1228,7 @@ function grantBonusPointsForAd(amount = 250) {
     showToast(`+${amount} PUAN BONUS!`);
 }
 
-window.onRewardEarned = function () {
+window.onRewardedEarned = function () {
     if (!isNativeAdsAvailable() || !rewardPendingActive || !pendingRewardAction) {
         return;
     }
@@ -1251,14 +1259,14 @@ window.onRewardedClosed = function (earnedReward = false) {
     updateRewardButtonsState();
 };
 
-window.onAdFinished = function (adType) {
-    if (adType === "interstitial" && currentState === STATE.PLAYING) {
+window.onInterstitialClosed = function () {
+    if (currentState === STATE.PLAYING) {
         updatePowerupHud();
     }
 };
 
 /* ============================================================================
-   2. KULLANICI ADI, TARAFSIZ KARAKTER & 1000 PUANLIK TAKIM FORMALARI
+2. KULLANICI ADI, TARAFSIZ KARAKTER & 1000 PUANLIK TAKIM FORMALARI
    ============================================================================ */
 const TOTAL_LEVELS = 100;
 const LEVELS_PER_PAGE = 10;
@@ -1414,7 +1422,7 @@ function advanceMission(missionId, amount = 1) {
 }
 
 /* ============================================================================
-   3. PWA / MOBİL PAKETLEME & SES / SYNTH MÜZİK MOTORU
+3. PWA / MOBİL PAKETLEME & SES / SYNTH MÜZİK MOTORU
    ============================================================================ */
 (function setupMobileAppPackaging() {
     document.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -1603,7 +1611,7 @@ class SoundEngine {
 const sound = new SoundEngine();
 
 /* ============================================================================
-   4. BÖLÜM, ENGELLER, RAMPALAR & GÜÇLENDİRME ÜRETİCİ
+4. BÖLÜM, ENGELLER, RAMPALAR & GÜÇLENDİRME ÜRETİCİ
    ============================================================================ */
 const BASE_PLAYER_PHYSICS = {
     gravity: 2350,
@@ -1736,7 +1744,7 @@ function buildLevelConfig(levelNumber) {
 const LEVELS = Array.from({ length: TOTAL_LEVELS }, (_, i) => buildLevelConfig(i + 1));
 
 /* ============================================================================
-   5. CANVAS, OYUN DURUMU & GÜÇLENDİRMELER
+5. CANVAS, OYUN DURUMU & GÜÇLENDİRMELER
    ============================================================================ */
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
@@ -2143,7 +2151,7 @@ function showLevelBanner(title, sub) {
 }
 
 /* ============================================================================
-   6. KONTROLLER (ZIPLA, ÇİFT ZIPLA, KAYMA & HAVADA HIZLI İNİŞ)
+6. KONTROLLER (ZIPLA, ÇİFT ZIPLA, KAYMA & HAVADA HIZLI İNİŞ)
    ============================================================================ */
 function triggerJump() {
     if (currentState !== STATE.PLAYING) return;
@@ -2296,7 +2304,7 @@ window.addEventListener("keyup", (e) => {
 });
 
 /* ============================================================================
-   7. FİZİK, ÇARPIŞMALAR & OYUN DÖNGÜSÜ
+7. FİZİK, ÇARPIŞMALAR & OYUN DÖNGÜSÜ
    ============================================================================ */
 function spawnBurst(x, y, color, count = 12) {
     for (let i = 0; i < count; i++) {
@@ -2684,7 +2692,7 @@ function handleLevelComplete() {
 }
 
 /* ============================================================================
-   8. ÇİZİM FONKSİYONLARI (SADE ARKA PLAN + TARAFSIZ / TAKIM FORMALI KARAKTER)
+8. ÇİZİM FONKSİYONLARI (SADE ARKA PLAN + TARAFSIZ / TAKIM FORMALI KARAKTER)
    ============================================================================ */
 function draw() {
     ctx.save();
@@ -3135,7 +3143,7 @@ function drawPlayer() {
 }
 
 /* ============================================================================
-   9. EKRANLAR, KARAKTER & FORMA MAĞAZASI, GÖREVLER & DİNLEYİCİLER
+9. EKRANLAR, KARAKTER & FORMA MAĞAZASI, GÖREVLER & DİNLEYİCİLER
    ============================================================================ */
 const overlays = [
     "menu-screen",
