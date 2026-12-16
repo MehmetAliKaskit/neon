@@ -35,6 +35,8 @@ Siberpunk atmosferli, 10 seviyeli HTML5 / PWA sonsuz koşu (endless runner) oyun
   </a>
 </p>
 
-[![Geliştirici](https://img.shields.io/badge/Geliştiren-MehmetAliKaskit-FF4B4B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MehmetAliKaskit)
-
-</div>
+<p align="center">
+  <a href="https://github.com/MehmetAliKaskit">
+    <img src="https://img.shields.io/badge/Geli%C5%9Ftiren-MehmetAliKaskit-FF4B4B?style=for-the-badge&logo=github&logoColor=white" alt="Geliştirici" />
+  </a>
+</p>
