@@ -26,6 +26,11 @@ Siberpunk atmosferli, 10 seviyeli HTML5 / PWA sonsuz koşu (endless runner) oyun
 | <img src="android/launchericon-512x512.png" width="240" alt="NEON KAÇIŞ Oynanış" /> | <img src="android/launchericon-512x512.png" width="240" alt="NEON KAÇIŞ Menü" /> |
 
 ## Yerel Çalıştırma
-```bash
-git clone [https://github.com/MehmetAliKaskit/neon.git](https://github.com/MehmetAliKaskit/neon.git)
-cd neon
+<p align="center">
+  <a href="https://profound-praline-7fb945.netlify.app">
+    <img src="https://img.shields.io/badge/Oyunu%20Oyna-Canl%C4%B1%20S%C3%BC%C3%BC%C3%BCrm-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Oyunu Oyna" />
+  </a>
+  <a href="https://github.com/MehmetAliKaskit/neon.git">
+    <img src="https://img.shields.io/badge/GitHub-Kaynak%20Kod-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Kaynak Kod" />
+  </a>
+</p>
