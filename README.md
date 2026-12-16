@@ -10,7 +10,7 @@ Siberpunk atmosferli, 10 seviyeli HTML5 / PWA sonsuz koşu (endless runner) oyun
 </p>
 
 ## Canlı Demo ve Bağlantılar
-- **Web / PWA Sürümü:** `https://profound-praline-7fb945.netlify.app`
+- **Web / PWA Sürümü:** `ANDROİD STUDİO`
 - **Önemli PWA Dosyaları:** `index.html`, `manifest.json`, `.well-known/assetlinks.json`
 
 ## Öne Çıkan Özellikler
@@ -27,7 +27,7 @@ Siberpunk atmosferli, 10 seviyeli HTML5 / PWA sonsuz koşu (endless runner) oyun
 
 ## Yerel Çalıştırma
 <p align="center">
-  <a href="[https://profound-praline-7fb945.netlify.app](https://mehmetalikaskit.github.io/neon/)">
+  <a href="[https://mehmetalikaskit.github.io/neon](https://mehmetalikaskit.github.io/neon/)">
     <img src="https://img.shields.io/badge/Oyunu%20Oyna-Canl%C4%B1%20S%C3%BC%C3%BC%C3%BCrm-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Oyunu Oyna" />
   </a>
   <a href="https://github.com/MehmetAliKaskit/neon.git">
