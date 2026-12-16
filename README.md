@@ -23,7 +23,7 @@ Siberpunk atmosferli, 10 seviyeli HTML5 / PWA sonsuz koşu (endless runner) oyun
 <!-- Görsellerini assets/ klasörüne ekleyip dosya adlarını kendi görsellerinle eşleştir -->
 | Oynanış Ekranı | Seviye / Menü |
 | :---: | :---: |
-| <img src="assets/ekran1.png" width="240" alt="NEON KAÇIŞ Oynanış" /> | <img src="assets/ekran2.png" width="240" alt="NEON KAÇIŞ Menü" /> |
+| <img src="android/launchericon-512x512.png" width="240" alt="NEON KAÇIŞ Oynanış" /> | <img src="android/launchericon-512x512.png" width="240" alt="NEON KAÇIŞ Menü" /> |
 
 ## Yerel Çalıştırma
 ```bash
